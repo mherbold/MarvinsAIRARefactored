@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Wykres FFB tego auta nie ma węzła dla: {0}. Te ustawienia zostaną pominięte.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Połącz z TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Połącz z TrophyBoxx podczas uruchamiania</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>Firmware TrophyBoxx jest aktualizowane</value>
+  </data>
 </root>

@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>В графике FFB этого автомобиля нет узла для: {0}. Эти настройки пропускаются.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Подключиться к TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Подключаться к TrophyBoxx при запуске приложения</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>Прошивка TrophyBoxx обновляется</value>
+  </data>
 </root>

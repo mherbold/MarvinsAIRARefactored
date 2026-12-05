@@ -28,13 +28,26 @@ public partial class MairaStatusBar : UserControl
 	public MairaStatusBar()
 	{
 		InitializeComponent();
+
+#if ADMINBOXX
+
+		// the AdminBoxx build has no tuning profile manager, so the bar is display-only there - drop the hand
+		// cursor and the "open the tuning profiles" tooltip (the click itself is ignored below)
+		Status_Border.ClearValue( CursorProperty );
+		Status_Border.ClearValue( ToolTipProperty );
+
+#endif
 	}
 
 	#region User Control Events
 
 	private void Status_Border_MouseLeftButtonDown( object sender, MouseButtonEventArgs e )
 	{
+#if !ADMINBOXX
+
 		_pressed = Status_Border.CaptureMouse();
+
+#endif
 	}
 
 	private void Status_Border_MouseLeftButtonUp( object sender, MouseButtonEventArgs e )

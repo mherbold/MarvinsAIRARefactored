@@ -3094,4 +3094,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>この車の FFB グラフには次のノードがありません: {0}。これらの設定はスキップされます。</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>TrophyBoxxに接続</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>起動時にTrophyBoxxに接続する</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxxのファームウェアを更新中です</value>
+  </data>
 </root>

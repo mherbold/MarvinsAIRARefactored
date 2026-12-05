@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Šīs automašīnas FFB grafikā nav mezgla šim: {0}. Šie iestatījumi tiek izlaisti.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Savienoties ar TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Savienoties ar TrophyBoxx lietotnes startēšanas laikā</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx programmaparatūra tiek atjaunināta</value>
+  </data>
 </root>

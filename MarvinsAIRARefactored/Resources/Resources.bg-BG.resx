@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>FFB графиката за тази кола няма възел за: {0}. Тези настройки се пропускат.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Свързване с TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Свързване с TrophyBoxx при стартиране на приложението</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>Фърмуерът на TrophyBoxx се актуализира</value>
+  </data>
 </root>

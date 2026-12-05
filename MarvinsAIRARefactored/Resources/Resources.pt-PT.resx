@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>O gráfico FFB deste carro não tem nenhum nó para: {0}. Essas definições são ignoradas.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Conectar à TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Conectar à TrophyBoxx ao iniciar</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>O firmware da TrophyBoxx está a atualizar</value>
+  </data>
 </root>

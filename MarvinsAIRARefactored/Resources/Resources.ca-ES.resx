@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>El gràfic FFB d'aquest cotxe no té cap node per a: {0}. Aquests paràmetres s'ometen.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Connexió a TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Connecta a TrophyBoxx a l'inici de l'aplicatiu</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>El firmware de TrophyBoxx s'està actualitzant</value>
+  </data>
 </root>

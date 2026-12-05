@@ -36,6 +36,7 @@ public partial class MainWindow : Window
 		TyphoonWind,
 		GTensioner,
 		AdminBoxx,
+		TrophyBoxx,
 		Overlays,
 		Sounds,
 		SpeechToText,
@@ -48,8 +49,7 @@ public partial class MainWindow : Window
 		AppManager,
 		AppSettings,
 		Contribute,
-		Donate,
-		Debug
+		Donate
 	};
 
 	private const int UpdateInterval = 6;
@@ -70,11 +70,11 @@ public partial class MainWindow : Window
 	public static readonly SimulatorPage _simulatorPage = new();
 	public static readonly GameBridgePage _gameBridgePage = new();
 	public static readonly AdminBoxxPage _adminBoxxPage = new();
+	public static readonly TrophyBoxxPage _trophyBoxxPage = new();
 	public static readonly AppManagerPage _appManagerPage = new();
 	public static readonly AppSettingsPage _appSettingsPage = new();
 	public static readonly ContributePage _contributePage = new();
 	public static readonly DonatePage _donatePage = new();
-	public static readonly DebugPage _debugPage = new();
 
 	private string? _installerFilePath = null;
 	private bool _initialized = false;
@@ -108,6 +108,12 @@ public partial class MainWindow : Window
 #endif
 
 		Icon = BitmapFrame.Create( iconUri );
+
+#if ADMINBOXX
+
+		PreviewKeyDown += DeveloperPagesUnlock_PreviewKeyDown;
+
+#endif
 
 		app.Logger.WriteLine( "[MainWindow] <<< Constructor" );
 	}
@@ -197,16 +203,11 @@ public partial class MainWindow : Window
 
 			_pedalsPage.UpdateEffectOptions();
 
-			_gTensionerPage.UpdateAxisModeOptions();
-			_gTensionerPage.UpdateSeatOfPantsAlgorithmOptions();
-
 			_soundsPage.UpdateOutputDeviceOptions();
 
 			_speechToTextPage.OnPageActivated();
 
 			_commentary.OnPageActivated();
-
-			_appManagerPage.UpdateComboBoxOptions();
 
 			_appSettingsPage.UpdateDefaultPageOptions();
 
@@ -215,6 +216,13 @@ public partial class MainWindow : Window
 			_accessibilityPage.Update();
 
 #endif
+
+			// these pages are also in the AdminBoxx build (G Tensioner once the developer pages are unlocked)
+
+			_gTensionerPage.UpdateAxisModeOptions();
+			_gTensionerPage.UpdateSeatOfPantsAlgorithmOptions();
+
+			_appManagerPage.UpdateComboBoxOptions();
 
 			AppMenuPopup.RelocalizeAppMenuItems();
 
@@ -255,6 +263,13 @@ public partial class MainWindow : Window
 			{
 				statusText1 = localization[ "AdminBoxxIsUpdating" ];
 				statusText2 = $"{app.AdminBoxx.UpdateProgressPercent}{localization[ "Percent" ]}";
+
+				statusStyle = MairaStatusBar.StatusStyleEnum.Warning;
+			}
+			else if ( app.TrophyBoxx.IsUpdating )
+			{
+				statusText1 = localization[ "TrophyBoxxIsUpdating" ];
+				statusText2 = $"{app.TrophyBoxx.UpdateProgressPercent}{localization[ "Percent" ]}";
 
 				statusStyle = MairaStatusBar.StatusStyleEnum.Warning;
 			}
@@ -710,6 +725,102 @@ public partial class MainWindow : Window
 
 		app.Logger.WriteLine( "[MainWindow] <<< OpenTuningProfilesWindow" );
 	}
+
+#if ADMINBOXX
+
+	#region Developer pages unlock (AdminBoxx build)
+
+	// Typing this word (letters only, not case sensitive) while the AdminBoxx app is the foreground window
+	// reveals the hidden device pages (TrophyBoxx, Typhoon Wind, G Tensioner). Typing it again hides them.
+	public const string DeveloperPagesUnlockSequence = "boxxdev";
+
+	private string _developerPagesTypedLetters = string.Empty;
+
+	private void DeveloperPagesUnlock_PreviewKeyDown( object sender, System.Windows.Input.KeyEventArgs e )
+	{
+		var key = ( e.Key == Key.System ) ? e.SystemKey : e.Key;
+
+		// shift / caps lock / etc. must not break up the sequence
+		if ( key is Key.LeftShift or Key.RightShift or Key.CapsLock or Key.LeftCtrl or Key.RightCtrl or Key.LeftAlt or Key.RightAlt )
+		{
+			return;
+		}
+
+		if ( ( key < Key.A ) || ( key > Key.Z ) )
+		{
+			_developerPagesTypedLetters = string.Empty;
+
+			return;
+		}
+
+		var typedLetter = (char) ( 'a' + ( key - Key.A ) );
+
+		_developerPagesTypedLetters += typedLetter;
+
+		if ( _developerPagesTypedLetters.Length > DeveloperPagesUnlockSequence.Length )
+		{
+			_developerPagesTypedLetters = _developerPagesTypedLetters[ ^DeveloperPagesUnlockSequence.Length.. ];
+		}
+
+		if ( _developerPagesTypedLetters == DeveloperPagesUnlockSequence )
+		{
+			_developerPagesTypedLetters = string.Empty;
+
+			ToggleDeveloperPages();
+		}
+	}
+
+	private void ToggleDeveloperPages()
+	{
+		var app = App.Instance!;
+
+		var settings = MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings;
+
+		var unlocked = !settings.AppDeveloperPagesUnlocked;
+
+		app.Logger.WriteLine( $"[MainWindow] ToggleDeveloperPages >>> (unlocked: {unlocked})" );
+
+		settings.AppDeveloperPagesUnlocked = unlocked;
+
+		if ( !unlocked )
+		{
+			// hidden pages must not leave hardware running in the background with no way to switch it off
+
+			if ( app.TrophyBoxx.IsConnected )
+			{
+				app.TrophyBoxx.Disconnect();
+			}
+
+			if ( app.TyphoonWind.IsConnected )
+			{
+				app.TyphoonWind.TestLeft( false );
+				app.TyphoonWind.TestRight( false );
+				app.TyphoonWind.Disconnect();
+			}
+
+			if ( app.GTensioner.IsConnected )
+			{
+				app.GTensioner.Disconnect();
+			}
+
+			_typhoonWindPage.ConnectToWind_MairaSwitch.IsOn = false;
+			_gTensionerPage.ConnectToGt_MairaSwitch.IsOn = false;
+		}
+
+		AppMenuPopup.UpdateMenuItemVisibility();
+
+		// landing on the first revealed page (or back on the AdminBoxx page) is the confirmation that it worked
+		AppMenuButton.IsMenuOpen = false;
+		AppMenuPopup.SelectedAppPage = unlocked ? AppPage.TrophyBoxx : AppPage.AdminBoxx;
+
+		app.AudioManager.Play( "adminboxx_tone", settings.AdminBoxxVolume );
+
+		app.Logger.WriteLine( "[MainWindow] <<< ToggleDeveloperPages" );
+	}
+
+	#endregion
+
+#endif
 
 	public void NavigateToOverlaySection( OverlaysPage.OverlaySection section )
 	{

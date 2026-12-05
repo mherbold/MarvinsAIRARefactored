@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Tämän auton FFB-kaaviossa ei ole solmua kohteelle: {0}. Nämä asetukset ohitetaan.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Yhdistä TrophyBoxx-laitteeseen</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Yhdistä TrophyBoxx-laitteeseen sovelluksen käynnistyessä</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx-laiteohjelmistoa päivitetään</value>
+  </data>
 </root>

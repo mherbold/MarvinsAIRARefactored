@@ -439,11 +439,12 @@ public partial class Simulator
 		}
 
 		app.AdminBoxx.SimulatorConnected();
+		app.TrophyBoxx.SimulatorConnected();
+		app.AppManager.SimulatorConnected();
 
 #if !ADMINBOXX
 
 		app.SpeechToText.SimulatorConnected();
-		app.AppManager.SimulatorConnected();
 
 #endif
 
@@ -597,12 +598,13 @@ public partial class Simulator
 		DataContext.DataContext.Instance.Settings.UpdateSettings( false );
 
 		app.AdminBoxx.SimulatorDisconnected();
+		app.TrophyBoxx.SimulatorDisconnected();
+		app.AppManager.SimulatorDisconnected();
 
 #if !ADMINBOXX
 
 		app.SteeringEffects.SimulatorDisconnected();
 		app.SpeechToText.SimulatorDisconnected();
-		app.AppManager.SimulatorDisconnected();
 		app.TradingPaints.SimulatorDisconnected();
 
 		app.TimingMarkers.Reset();
@@ -1238,6 +1240,7 @@ public partial class Simulator
 			app.Logger.WriteLine( $"[Simulator] SessionFlags changed: 0x{(uint) ( _sessionFlagsLastFrame ?? 0 ):X8} -> 0x{(uint) SessionFlags:X8} ({GetSessionFlagsBreakdown( SessionFlags )})" );
 
 			app.AdminBoxx.SessionFlagsChanged();
+			app.TrophyBoxx.SessionFlagsChanged();
 		}
 
 		if ( SessionNum != _sessionNumLastFrame )
@@ -1388,11 +1391,6 @@ public partial class Simulator
 		{
 			CurrentRpmSpeedRatio = 0f;
 		}
-
-		// for ( var gear = 0; gear < Simulator.MaxNumGears; gear++ )
-		// {
-		// 	app.Debug.Message[ gear ] = $"RPM Speed Ratio Gear {gear}: {RPMSpeedRatios[ gear ] * 100f:F4}";
-		// }
 
 		// update visibility of overlays
 

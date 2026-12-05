@@ -3094,4 +3094,13 @@ Hier ist der Link zum Spenden:</value>
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Das FFB-Diagramm dieses Fahrzeugs hat keinen Knoten für: {0}. Diese Einstellungen werden übersprungen.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Verbinde zur TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Verbinde zur TrophyBoxx beim App-Start</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>Die TrophyBoxx Firmware wird aktualisiert</value>
+  </data>
 </root>

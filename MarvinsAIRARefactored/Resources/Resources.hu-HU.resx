@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Az autó FFB grafikonjában nincs csomópont ehhez: {0}. Ezek a beállítások kimaradnak.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Kapcsolódás az TrophyBoxx-hoz</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Kapcsolódás az TrophyBoxx-hoz az alkalmazás indításakor</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>Az TrophyBoxx firmware frissítése folyamatban van</value>
+  </data>
 </root>

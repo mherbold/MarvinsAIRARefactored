@@ -169,7 +169,7 @@ public partial class App : Application
 	public Graph Graph { get; private set; } = null!;
 	public Pedals Pedals { get; private set; } = null!;
 	public AdminBoxx AdminBoxx { get; private set; } = null!;
-	public Debug Debug { get; private set; } = null!;
+	public TrophyBoxx TrophyBoxx { get; private set; } = null!;
 	public new MainWindow MainWindow { get; private set; } = null!;
 	public RacingWheel RacingWheel { get; private set; } = null!;
 	public ChatQueue ChatQueue { get; private set; } = null!;
@@ -246,7 +246,7 @@ public partial class App : Application
 		Graph = new();
 		Pedals = new();
 		AdminBoxx = new();
-		Debug = new();
+		TrophyBoxx = new();
 		MainWindow = new();
 		RacingWheel = new();
 		ChatQueue = new();
@@ -502,6 +502,7 @@ public partial class App : Application
 				Simulator.Initialize();
 				DirectInput.Initialize();
 				StreamDeck.Initialize();
+				GTensioner.Initialize(); // the G Tensioner page is available once the developer pages are unlocked
 				SettingsFile.Initialize();
 
 #endif
@@ -621,20 +622,41 @@ public partial class App : Application
 
 #endif
 
-				if ( DataContext.DataContext.Instance.Settings.TyphoonWindConnectOnStartup )
+#if ADMINBOXX
+
+				// the device pages are hidden until they are unlocked, so a hidden device must not connect on its own
+				var devicePagesAvailable = settings.AppDeveloperPagesUnlocked;
+
+#else
+
+				const bool devicePagesAvailable = true;
+
+#endif
+
+				if ( devicePagesAvailable && settings.TyphoonWindConnectOnStartup )
 				{
 					TyphoonWind.Connect();
 				}
 
-				if ( DataContext.DataContext.Instance.Settings.GTensionerConnectOnStartup )
+				if ( devicePagesAvailable && settings.GTensionerConnectOnStartup )
 				{
 					GTensioner.Connect();
 				}
 
-				if ( DataContext.DataContext.Instance.Settings.AdminBoxxConnectOnStartup )
+				if ( settings.AdminBoxxConnectOnStartup )
 				{
 					AdminBoxx.Connect();
 				}
+
+#if ADMINBOXX
+
+				// TrophyBoxx is only offered in the AdminBoxx build (behind the developer pages unlock)
+				if ( devicePagesAvailable && settings.TrophyBoxxConnectOnStartup )
+				{
+					TrophyBoxx.Connect();
+				}
+
+#endif
 
 #if !ADMINBOXX
 
@@ -720,6 +742,8 @@ public partial class App : Application
 
 		Simulator.Shutdown();
 		AdminBoxx.Shutdown();
+		TrophyBoxx.Shutdown();
+		AppManager.Shutdown();
 		DirectInput.Shutdown();
 
 		// The hidden DirectInput host window is the only HwndSource the app creates outside a WPF Window.
@@ -744,7 +768,6 @@ public partial class App : Application
 		VirtualJoystick.Shutdown();
 		Telemetry.Shutdown();
 		TradingPaints.Shutdown();
-		AppManager.Shutdown();
 		GameBridge.Shutdown();
 		Accessibility.Shutdown();
 
@@ -948,12 +971,21 @@ public partial class App : Application
 					{
 						app.SettingsFile.Tick( app );
 						app.AdminBoxx.Tick( app );
-						app.Debug.Tick( app );
+						app.TrophyBoxx.Tick( app );
 						app.ChatQueue.Tick( app );
 						app.MainWindow.Tick( app );
 						app.Simulator.Tick( app );
 
-#if !ADMINBOXX
+#if ADMINBOXX
+
+						// the device pages only exist once the developer pages are unlocked
+						if ( DataContext.DataContext.Instance.Settings.AppDeveloperPagesUnlocked )
+						{
+							app.TyphoonWind.Tick( app );
+							app.GTensioner.Tick( app );
+						}
+
+#else
 
 						app.RacingWheel.Tick( app );
 						app.Pedals.Tick( app );

@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>이 차량의 FFB 그래프에 다음 노드가 없습니다: {0}. 해당 설정은 건너뜁니다.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>TrophyBoxx에 연결</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>앱 시작 시 TrophyBoxx에 연결</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx 펌웨어를 업데이트하는 중입니다</value>
+  </data>
 </root>

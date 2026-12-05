@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>此车辆的 FFB 图表中没有以下节点：{0}。这些设置将被跳过。</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>连接至TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>当App启动时连接到TrophyBoxx</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx固件已更新</value>
+  </data>
 </root>

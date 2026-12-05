@@ -13375,6 +13375,80 @@ public partial class Settings : INotifyPropertyChanged
 
 	#endregion
 
+	#region TrophyBoxx - Connect on startup
+
+	private bool _trophyBoxxConnectOnStartup = false;
+
+	public bool TrophyBoxxConnectOnStartup
+	{
+		get => _trophyBoxxConnectOnStartup;
+
+		set
+		{
+			if ( value != _trophyBoxxConnectOnStartup )
+			{
+				_trophyBoxxConnectOnStartup = value;
+
+				OnPropertyChanged();
+			}
+		}
+	}
+
+	#endregion
+
+	#region TrophyBoxx - Brightness
+
+	private float _trophyBoxxBrightness = 0.15f;
+
+	public float TrophyBoxxBrightness
+	{
+		get => _trophyBoxxBrightness;
+
+		set
+		{
+			value = MathZ.Saturate( value );
+
+			if ( value != _trophyBoxxBrightness )
+			{
+				_trophyBoxxBrightness = value;
+
+				OnPropertyChanged();
+			}
+
+			UpdateTrophyBoxxBrightnessString();
+		}
+	}
+
+	private string _trophyBoxxBrightnessString = string.Empty;
+
+	[XmlIgnore]
+	public string TrophyBoxxBrightnessString
+	{
+		get => _trophyBoxxBrightnessString;
+
+		set
+		{
+			if ( value != _trophyBoxxBrightnessString )
+			{
+				_trophyBoxxBrightnessString = value;
+
+				OnPropertyChanged();
+			}
+		}
+	}
+
+	private string FormatTrophyBoxxBrightnessString( float? value = null )
+	{
+		return $"{( value ?? _trophyBoxxBrightness ) * 100f:F0}{DataContext.Instance.Localization[ "Percent" ]}";
+	}
+
+	private void UpdateTrophyBoxxBrightnessString()
+	{
+		TrophyBoxxBrightnessString = FormatTrophyBoxxBrightnessString();
+	}
+
+	#endregion
+
 	#region Overlays - Show when off track
 
 	private bool _overlaysShowWhenOffTrack = false;
@@ -19572,6 +19646,30 @@ public partial class Settings : INotifyPropertyChanged
 			if ( value != _appWizardHasRun )
 			{
 				_appWizardHasRun = value;
+
+				OnPropertyChanged();
+			}
+		}
+	}
+
+	#endregion
+
+	#region App - Developer pages unlocked
+
+	// AdminBoxx build only: the hidden device pages (TrophyBoxx, Typhoon Wind, G Tensioner) are revealed by
+	// typing MainWindow.DeveloperPagesUnlockSequence while the app is in the foreground, and hidden again by
+	// typing it a second time. Persisted so the device builder does not have to retype it on every launch.
+	private bool _appDeveloperPagesUnlocked = false;
+
+	public bool AppDeveloperPagesUnlocked
+	{
+		get => _appDeveloperPagesUnlocked;
+
+		set
+		{
+			if ( value != _appDeveloperPagesUnlocked )
+			{
+				_appDeveloperPagesUnlocked = value;
 
 				OnPropertyChanged();
 			}

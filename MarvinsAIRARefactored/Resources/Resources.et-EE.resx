@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Selle auto FFB graafikus pole sõlme järgmise jaoks: {0}. Need seaded jäetakse vahele.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Ühenda TrophyBoxxiga</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Ühenda TrophyBoxxiga rakenduse käivitamisel</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxxi püsivara uuendatakse</value>
+  </data>
 </root>

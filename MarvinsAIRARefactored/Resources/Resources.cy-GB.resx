@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Does gan y graff FFB ar gyfer y car hwn ddim nod ar gyfer: {0}. Caiff y gosodiadau hynny eu hepgor.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Cysylltu ag TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Cysylltu ag TrophyBoxx wrth gychwyn yr ap</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>Mae cadarnwedd TrophyBoxx yn cael ei ddiweddaru</value>
+  </data>
 </root>

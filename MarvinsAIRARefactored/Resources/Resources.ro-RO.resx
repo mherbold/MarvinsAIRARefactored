@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Graficul FFB al acestei mașini nu are niciun nod pentru: {0}. Acele setări sunt omise.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Conectare la TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Conectare la TrophyBoxx la pornirea aplicației</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>Firmware-ul TrophyBoxx se actualizează</value>
+  </data>
 </root>

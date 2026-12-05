@@ -1547,12 +1547,6 @@ public class RacingWheel
 			// through the gap, see bridgeGapHold in UpdatePlayout)
 
 			SuspendForceFeedback = ( !app.Simulator.IsConnected && !app.GameBridge.IsBridgeActive ) || ( app.Simulator.SteeringFFBEnabled && !settings.RacingWheelAlwaysEnableFFB ) || app.SteeringEffects.IsCalibrating;
-
-			/*
-			app.Debug.Label_1 = $"FadingIsActive: {FadingIsActive}";
-			app.Debug.Label_2 = $"_fadeTimerMS: {_fadeTimerMS:F0} ms";
-			app.Debug.Label_4 = $"_outputTorque: {_outputTorque * 100f:F0}%";
-			*/
 		}
 	}
 

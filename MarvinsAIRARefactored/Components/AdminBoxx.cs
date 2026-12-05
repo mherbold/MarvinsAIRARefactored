@@ -54,7 +54,8 @@ public partial class AdminBoxx
 
 	private readonly Color[,] _colors = new Color[ _numRows, _numColumns ];
 
-	private static readonly (int x, int y)[] _blueNoiseLedOrder =
+	// shared with TrophyBoxx, which is the same 8 x 4 LED grid
+	internal static readonly (int x, int y)[] _blueNoiseLedOrder =
 	[
 		(3, 2), (6, 0), (0, 3), (4, 1), (7, 2), (2, 0), (1, 3), (5, 2),
 		(6, 3), (3, 0), (0, 0), (4, 2), (7, 0), (1, 0), (5, 3), (2, 2),
@@ -62,7 +63,7 @@ public partial class AdminBoxx
 		(6, 2), (3, 1), (0, 1), (4, 3), (7, 1), (1, 1), (5, 1), (2, 3)
 	];
 
-	private static readonly (int x, int y)[] _wavingFlagLedOrder =
+	internal static readonly (int x, int y)[] _wavingFlagLedOrder =
 	[
 		(0, 0),
 		(0, 1), (1, 0),
@@ -1717,7 +1718,7 @@ public partial class AdminBoxx
 
 		var assembly = Assembly.GetExecutingAssembly();
 
-		var resourceName = assembly.GetManifestResourceNames().FirstOrDefault( name => name.EndsWith( "code.py" ) ) ?? throw new Exception( "Could not find code.py embedded resource" );
+		var resourceName = assembly.GetManifestResourceNames().FirstOrDefault( name => name.EndsWith( ".AdminBoxx.code.py" ) ) ?? throw new Exception( "Could not find code.py embedded resource" );
 
 		using var resourceStream = assembly.GetManifestResourceStream( resourceName ) ?? throw new Exception( "Could not open code.py embedded resource as a resource stream" );
 		using var reader = new StreamReader( resourceStream ) ?? throw new Exception( "Could not create stream reader to read in code.py embedded resource" );

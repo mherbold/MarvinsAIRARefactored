@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Il grafico FFB di questa auto non ha nessun nodo per: {0}. Queste impostazioni vengono saltate.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Connetti ad TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Connettiti all'TrophyBoxx all'Avvio</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx sta venendo aggiornato</value>
+  </data>
 </root>

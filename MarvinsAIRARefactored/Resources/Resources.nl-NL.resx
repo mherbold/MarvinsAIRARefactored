@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>De FFB-grafiek van deze auto heeft geen node voor: {0}. Die instellingen worden overgeslagen.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Verbinden naar TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Verbind met TrophyBoxx bij app opstarten</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>De TrophyBoxx firmware wordt geupdate</value>
+  </data>
 </root>

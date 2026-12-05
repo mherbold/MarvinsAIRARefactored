@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>لا يحتوي رسم FFB البياني لهذه السيارة على عقدة لـ: {0}. سيتم تخطي تلك الإعدادات.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>الاتصال بـ TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>الاتصال بـ TrophyBoxx عند بدء تشغيل التطبيق</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>يتم تحديث البرنامج الثابت لـ TrophyBoxx</value>
+  </data>
 </root>

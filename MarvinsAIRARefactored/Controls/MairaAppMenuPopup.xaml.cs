@@ -96,14 +96,21 @@ namespace MarvinsAIRARefactored.Controls
 		public ObservableCollection<AppMenuItem> AppMenuItemsColumn2 { get; } = [];
 		public ObservableCollection<AppMenuItem> AppMenuItemsColumn3 { get; } = [];
 
+		// the menu items currently shown
 		private IEnumerable<AppMenuItem> AllMenuItems => AppMenuItemsColumn1.Concat( AppMenuItemsColumn2 ).Concat( AppMenuItemsColumn3 );
 
-		// AdminBoxx is shown only in English. It is added to / removed from column 1 (rather than hidden
-		// with a Visibility="Collapsed" trigger) because a Collapsed item does not reclaim
-		// its row under right-to-left FlowDirection (Arabic, Hebrew, ...) - it leaves a blank line where
-		// the item used to be. Removing the container outright avoids that quirk in every language.
-		private AppMenuItem? _adminBoxxMenuItem;
-		private int _adminBoxxColumn1Index;
+		// every menu item, including conditional column 1 items that are currently hidden (so they are labeled
+		// and selected correctly by the time they are shown)
+		private IEnumerable<AppMenuItem> AllPossibleMenuItems => _column1MenuItems.Select( entry => entry.appMenuItem ).Concat( AppMenuItemsColumn2 ).Concat( AppMenuItemsColumn3 );
+
+		// Some column 1 items are conditional: AdminBoxx is shown only in English, and in the AdminBoxx build
+		// the device pages (TrophyBoxx, Typhoon Wind, G Tensioner) only appear once they have been unlocked.
+		// Conditional items are added to / removed from column 1 (rather than hidden with a
+		// Visibility="Collapsed" trigger) because a Collapsed item does not reclaim its row under right-to-left
+		// FlowDirection (Arabic, Hebrew, ...) - it leaves a blank line where the item used to be. Removing the
+		// container outright avoids that quirk in every language. _column1MenuItems holds every possible
+		// column 1 item in display order; UpdateMenuItemVisibility rebuilds column 1 from it.
+		private readonly List<(AppMenuItem appMenuItem, Func<bool>? isVisible)> _column1MenuItems = [];
 
 		public MairaAppMenuPopup()
 		{
@@ -352,7 +359,7 @@ namespace MarvinsAIRARefactored.Controls
 
 				AppMenuItem? match = null;
 
-				foreach ( var appMenuItem in mairaAppMenuPopup.AllMenuItems )
+				foreach ( var appMenuItem in mairaAppMenuPopup.AllPossibleMenuItems )
 				{
 					// Action items have no page of their own, so they never light up as the selected item.
 					var isSelected = ( appMenuItem.OnInvoke == null ) && ( appMenuItem.AppPage == appPage );
@@ -411,47 +418,70 @@ namespace MarvinsAIRARefactored.Controls
 			app.Logger.WriteLine( "[MairaAppMenuPopup] <<< OpenTuningProfilesWindow" );
 		}
 
+		private void AddToColumn1( AppPage appPage, UserControl pageUserControl, Func<bool>? isVisible = null )
+		{
+			_column1MenuItems.Add( (new AppMenuItem { AppPage = appPage, PageUserControl = pageUserControl }, isVisible) );
+		}
+
+		// Rebuilds column 1 from _column1MenuItems, keeping only the items that should currently be shown.
+		// Called when the language changes (AdminBoxx is English-only) and when the AdminBoxx build's
+		// developer pages are unlocked or locked.
+		public void UpdateMenuItemVisibility()
+		{
+			var visibleMenuItems = _column1MenuItems.Where( entry => entry.isVisible?.Invoke() ?? true ).Select( entry => entry.appMenuItem ).ToList();
+
+			if ( !visibleMenuItems.SequenceEqual( AppMenuItemsColumn1 ) )
+			{
+				AppMenuItemsColumn1.Clear();
+
+				foreach ( var appMenuItem in visibleMenuItems )
+				{
+					AppMenuItemsColumn1.Add( appMenuItem );
+				}
+			}
+		}
+
 		public void Initialize()
 		{
+			var settings = MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings;
+
 			// ----- Column 1 -----
-
-#if !ADMINBOXX
-
-			Add( AppMenuItemsColumn1, AppPage.AppManager, _appManagerPage );
-			Add( AppMenuItemsColumn1, AppPage.RacingWheel, _racingWheelPage );
-			Add( AppMenuItemsColumn1, AppPage.SteeringEffects, _steeringEffectsPage );
-			Add( AppMenuItemsColumn1, AppPage.Pedals, _pedalsPage );
-			Add( AppMenuItemsColumn1, AppPage.TyphoonWind, _typhoonWindPage );
-			Add( AppMenuItemsColumn1, AppPage.GTensioner, _gTensionerPage );
-
-#endif
-
-			// Remember the slot AdminBoxx belongs in (right after G Tensioner in the full build);
-			// RelocalizeAppMenuItems re-inserts it here when the language is English. See field comment.
-			_adminBoxxColumn1Index = AppMenuItemsColumn1.Count;
-			_adminBoxxMenuItem = new AppMenuItem { AppPage = AppPage.AdminBoxx, PageUserControl = _adminBoxxPage };
-			AppMenuItemsColumn1.Add( _adminBoxxMenuItem );
-
-#if !ADMINBOXX
-
-			Add( AppMenuItemsColumn1, AppPage.SpeechToText, _speechToTextPage );
-			Add( AppMenuItemsColumn1, AppPage.Commentary, _commentary );
-			Add( AppMenuItemsColumn1, AppPage.Sounds, _soundsPage );
-			Add( AppMenuItemsColumn1, AppPage.Overlays, _overlaysPage );
-			Add( AppMenuItemsColumn1, AppPage.TradingPaints, _tradingPaintsPage );
-			Add( AppMenuItemsColumn1, AppPage.Accessibility, _accessibilityPage );
-
-#endif
-
-			// ----- Column 2 -----
 
 #if ADMINBOXX
 
-			// AdminBoxx uses a single column, so keep App Settings beneath AdminBoxx in column 1.
-			Add( AppMenuItemsColumn1, AppPage.AppSettings, _appSettingsPage );
-			AddAction( AppMenuItemsColumn1, "TuningProfiles", OpenTuningProfilesWindow );
+			// AdminBoxx uses a single column, so everything goes into column 1. The device pages stay hidden
+			// until they are unlocked by typing MainWindow.DeveloperPagesUnlockSequence.
+			bool DeveloperPagesUnlocked() => settings.AppDeveloperPagesUnlocked;
+
+			AddToColumn1( AppPage.AdminBoxx, _adminBoxxPage );
+			AddToColumn1( AppPage.TrophyBoxx, _trophyBoxxPage, DeveloperPagesUnlocked );
+			AddToColumn1( AppPage.TyphoonWind, _typhoonWindPage, DeveloperPagesUnlocked );
+			AddToColumn1( AppPage.GTensioner, _gTensionerPage, DeveloperPagesUnlocked );
+			AddToColumn1( AppPage.AppManager, _appManagerPage );
+			AddToColumn1( AppPage.AppSettings, _appSettingsPage );
+
+			// no tuning profiles item - the AdminBoxx build has no per car / track tuning to manage
 
 #else
+
+			// AdminBoxx is English-only - see the _column1MenuItems comment
+			bool IsEnglish() => settings.AppCurrentLanguageCode == "default";
+
+			AddToColumn1( AppPage.AppManager, _appManagerPage );
+			AddToColumn1( AppPage.RacingWheel, _racingWheelPage );
+			AddToColumn1( AppPage.SteeringEffects, _steeringEffectsPage );
+			AddToColumn1( AppPage.Pedals, _pedalsPage );
+			AddToColumn1( AppPage.TyphoonWind, _typhoonWindPage );
+			AddToColumn1( AppPage.GTensioner, _gTensionerPage );
+			AddToColumn1( AppPage.AdminBoxx, _adminBoxxPage, IsEnglish );
+			AddToColumn1( AppPage.SpeechToText, _speechToTextPage );
+			AddToColumn1( AppPage.Commentary, _commentary );
+			AddToColumn1( AppPage.Sounds, _soundsPage );
+			AddToColumn1( AppPage.Overlays, _overlaysPage );
+			AddToColumn1( AppPage.TradingPaints, _tradingPaintsPage );
+			AddToColumn1( AppPage.Accessibility, _accessibilityPage );
+
+			// ----- Column 2 -----
 
 			Add( AppMenuItemsColumn2, AppPage.AppSettings, _appSettingsPage );
 			AddAction( AppMenuItemsColumn2, "TuningProfiles", OpenTuningProfilesWindow );
@@ -459,11 +489,7 @@ namespace MarvinsAIRARefactored.Controls
 			Add( AppMenuItemsColumn2, AppPage.Simulator, _simulatorPage );
 			Add( AppMenuItemsColumn2, AppPage.GameBridge, _gameBridgePage );
 
-#endif
-
 			// ----- Column 3 -----
-
-#if !ADMINBOXX
 
 			Add( AppMenuItemsColumn3, AppPage.Help, _helpPage );
 			Add( AppMenuItemsColumn3, AppPage.Donate, _donatePage );
@@ -471,22 +497,7 @@ namespace MarvinsAIRARefactored.Controls
 
 #endif
 
-#if DEBUG
-
-#if ADMINBOXX
-
-			// AdminBoxx uses a single column, so keep Debug beneath App Settings in column 1.
-			Add( AppMenuItemsColumn1, AppPage.Debug, _debugPage );
-
-#else
-
-			Add( AppMenuItemsColumn3, AppPage.Debug, _debugPage );
-
-#endif
-
-#endif
-
-			var settings = MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings;
+			UpdateMenuItemVisibility();
 
 			// Action items are not pages, so they can never be the page the app starts on.
 			var defaultMenuItem = AllMenuItems.FirstOrDefault( appMenuItem => ( appMenuItem.OnInvoke == null ) && ( appMenuItem.AppPage == settings.AppDefaultPage ) ) ?? AllMenuItems.FirstOrDefault( appMenuItem => appMenuItem.OnInvoke == null );
@@ -510,10 +521,8 @@ namespace MarvinsAIRARefactored.Controls
 		public void RelocalizeAppMenuItems()
 		{
 			var localization = MarvinsAIRARefactored.DataContext.DataContext.Instance.Localization;
-			var settings = MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings;
-			var isEnglish = settings.AppCurrentLanguageCode == "default";
 
-			foreach ( var menuItem in AllMenuItems )
+			foreach ( var menuItem in AllPossibleMenuItems )
 			{
 				// Action items are labeled from their own localization key - they have no page to switch on.
 				if ( menuItem.LocalizationKey != null )
@@ -551,6 +560,14 @@ namespace MarvinsAIRARefactored.Controls
 
 					case AppPage.GTensioner:
 						menuItem.DisplayName = localization[ "GTensioner" ];
+						break;
+
+					case AppPage.AdminBoxx:
+						menuItem.DisplayName = localization[ "AdminBoxx" ];
+						break;
+
+					case AppPage.TrophyBoxx:
+						menuItem.DisplayName = localization[ "TrophyBoxx" ];
 						break;
 
 					case AppPage.Overlays:
@@ -601,30 +618,11 @@ namespace MarvinsAIRARefactored.Controls
 						menuItem.DisplayName = localization[ "Donate" ];
 						menuItem.Suffix = " ❤️";
 						break;
-
-					case AppPage.Debug:
-						menuItem.DisplayName = "Debug";
-						break;
 				}
 			}
 
-			// AdminBoxx is English-only. Add/remove it from the column instead of collapsing it, so the
-			// row is truly gone under right-to-left languages rather than leaving a blank line.
-			if ( _adminBoxxMenuItem != null )
-			{
-				_adminBoxxMenuItem.DisplayName = localization[ "AdminBoxx" ];
-
-				var adminBoxxPresent = AppMenuItemsColumn1.Contains( _adminBoxxMenuItem );
-
-				if ( isEnglish && !adminBoxxPresent )
-				{
-					AppMenuItemsColumn1.Insert( Math.Min( _adminBoxxColumn1Index, AppMenuItemsColumn1.Count ), _adminBoxxMenuItem );
-				}
-				else if ( !isEnglish && adminBoxxPresent )
-				{
-					AppMenuItemsColumn1.Remove( _adminBoxxMenuItem );
-				}
-			}
+			// AdminBoxx is English-only, so a language change can add or remove it
+			UpdateMenuItemVisibility();
 
 			UpdateSelectedAppPageText();
 		}
@@ -665,6 +663,10 @@ namespace MarvinsAIRARefactored.Controls
 
 				case AppPage.AdminBoxx:
 					SelectedAppPageText = localization.Upper[ "AdminBoxx" ];
+					break;
+
+				case AppPage.TrophyBoxx:
+					SelectedAppPageText = localization.Upper[ "TrophyBoxx" ];
 					break;
 
 				case AppPage.Overlays:
@@ -713,10 +715,6 @@ namespace MarvinsAIRARefactored.Controls
 
 				case AppPage.Donate:
 					SelectedAppPageText = localization.Upper[ "Donate" ];
-					break;
-
-				case AppPage.Debug:
-					SelectedAppPageText = "DEBUG";
 					break;
 			}
 

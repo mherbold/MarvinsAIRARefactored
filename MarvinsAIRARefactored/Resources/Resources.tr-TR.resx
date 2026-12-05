@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Bu aracın FFB grafiğinde şunun için düğüm yok: {0}. Bu ayarlar atlanıyor.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>TrophyBoxx bağlan</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Uygulama başlangıcında TrophyBoxx bağlan</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx ürün yazılımı güncelleniyor</value>
+  </data>
 </root>

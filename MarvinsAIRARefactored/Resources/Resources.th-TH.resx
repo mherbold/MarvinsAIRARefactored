@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>กราฟ FFB ของรถคันนี้ไม่มีโหนดสำหรับ: {0} จะข้ามการตั้งค่าเหล่านั้น</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>เชื่อมต่อกับ TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>เชื่อมต่อกับ TrophyBoxx เมื่อเริ่มแอป</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>เฟิร์มแวร์ของ TrophyBoxx ได้รับการอัพเดต</value>
+  </data>
 </root>

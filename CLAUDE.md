@@ -159,9 +159,9 @@ All paths are relative to the nested project folder `MarvinsAIRARefactored/` (se
 | Game bridge | `GameBridge.cs` (adapters for other sims live in `GameBridges/` — LMU, rFactor 2, AC / ACC / AC EVO / AC Rally, RaceRoom) |
 | Audio | `AudioManager.cs`, `Sounds.cs`, `LFE.cs` |
 | Speech / commentary | `SpeechToText.cs`, `TextToSpeech.cs`, `Commentary.cs`, `ChatQueue.cs` |
-| Hardware integrations | `TyphoonWind.cs`, `AdminBoxx.cs`, `StreamDeck.cs`, `VirtualJoystick.cs`, `HidHotPlugMonitor.cs`, `LogitechWheel.cs` |
+| Hardware integrations | `TyphoonWind.cs`, `AdminBoxx.cs`, `TrophyBoxx.cs`, `StreamDeck.cs`, `VirtualJoystick.cs`, `HidHotPlugMonitor.cs`, `LogitechWheel.cs` |
 | Cloud / external | `CloudService.cs`, `TradingPaints.cs` |
-| App / utility | `AppManager.cs`, `Logger.cs`, `Debug.cs`, `Graph.cs`, `RecordingManager.cs`, `TimingMarkers.cs`, `SettingsFile.cs`, `PlayoutTimer.cs`, `TopLevelWindow.cs` |
+| App / utility | `AppManager.cs`, `Logger.cs`, `Graph.cs`, `RecordingManager.cs`, `TimingMarkers.cs`, `SettingsFile.cs`, `PlayoutTimer.cs`, `TopLevelWindow.cs` |
 
 ### `DataContext/` — settings, binding, localization
 | File | Purpose |
@@ -192,8 +192,8 @@ All paths are relative to the nested project folder `MarvinsAIRARefactored/` (se
 | `SimulatorPage` | `Simulator.cs`, `Telemetry.cs` |
 | `OverlaysPage` | overlay windows in `Windows/` |
 | `AdminBoxxPage` | `AdminBoxx.cs` |
+| `TrophyBoxxPage` | `TrophyBoxx.cs` (AdminBoxx build only, unlock-gated) |
 | `AppSettingsPage` | `Settings.cs`, `SettingsFile.cs` |
-| `DebugPage` | `Debug.cs` |
 | `ContributePage`, `DonatePage`, `HelpPage` | `CloudService.cs`, `HelpService.cs` |
 
 ### `Windows/` — top-level windows & overlays

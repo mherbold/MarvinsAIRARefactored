@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>此車輛的 FFB 圖表中沒有以下節點：{0}。這些設定將被略過。</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>連線至 TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>應用程式啟動時連線至 TrophyBoxx</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx 韌體正在更新</value>
+  </data>
 </root>

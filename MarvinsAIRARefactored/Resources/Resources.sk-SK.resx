@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Graf FFB tohto auta nemá uzol pre: {0}. Tieto nastavenia sa preskočia.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Pripojiť k TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Pripojiť k TrophyBoxx pri spustení aplikácie</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>Firmvér TrophyBoxx sa aktualizuje</value>
+  </data>
 </root>

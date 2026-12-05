@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>Այս մեքենայի FFB գրաֆում հանգույց չկա հետևյալի համար՝ {0}։ Այդ կարգավորումները բաց են թողնվում։</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>Միանալ TrophyBoxx-ին</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>Միանալ գործարկման պահին</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx-ի firmware-ը թարմացվում է</value>
+  </data>
 </root>

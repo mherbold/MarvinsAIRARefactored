@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>इस कार के FFB ग्राफ़ में इसके लिए कोई नोड नहीं है: {0}। वे सेटिंग्स छोड़ दी जाती हैं।</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>TrophyBoxx से कनेक्ट करें</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>ऐप स्टार्टअप पर TrophyBoxx से कनेक्ट करें</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>TrophyBoxx फर्मवेयर अपडेट हो रहा है</value>
+  </data>
 </root>

@@ -3091,4 +3091,13 @@
   <data name="SteeringEffectsImportMissingNodes" xml:space="preserve">
     <value>לגרף FFB של רכב זה אין צומת עבור: {0}. הגדרות אלה ידולגו.</value>
   </data>
+  <data name="ConnectToTrophyBoxx" xml:space="preserve">
+    <value>התחבר ל-TrophyBoxx</value>
+  </data>
+  <data name="ConnectToTrophyBoxxOnStartup" xml:space="preserve">
+    <value>התחבר ל-TrophyBoxx בעת הפעלת האפליקציה</value>
+  </data>
+  <data name="TrophyBoxxIsUpdating" xml:space="preserve">
+    <value>קושחת TrophyBoxx מתעדכנת</value>
+  </data>
 </root>
