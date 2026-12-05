@@ -51,18 +51,61 @@ public sealed class SourceLFEModule : FFBModule
 /// The sign opposes the turn direction, so summing it into the main signal produces friction/damping: Strength
 /// sets the damping level (a downstream Gain still composes), and a low-pass ahead of the Add smooths the 60 Hz
 /// staircase. Replaces the old fixed-function Friction module. Strength defaults to 100% (pass-through).
+/// <para>The damping acts on a LEAD-COMPENSATED velocity, for the same reason the friction source leads its
+/// angle: the telemetry velocity is ~2 frames stale, plus a frame more when an interpolator smooths it, and a
+/// damper that far behind the wheel pushes energy IN above a few Hz — on a fast direct drive base with nothing
+/// holding it, that is a parked oscillation that gets worse as the damping goes up. The velocity is extrapolated
+/// forward by Lead time using the frame-to-frame change in velocity (the acceleration), which pulls the damper's
+/// phase back under 90° at the wheel's hands-off resonance. 0 ms turns the compensation off.</para>
 /// </summary>
 public sealed class SourceWheelVelocityModule : FFBModule
 {
 	private const int Strength = 1;
+	private const int LeadTime = 2;
 
-	public override void Reset() { }
+	private const float FramesPerSecond = 60f;
+
+	private float _leadSeconds;
+	private float _lastFrameVelocity;
+	private float _acceleration;
+	private bool _lastFrameVelocityValid;
+
+	public override void Reset()
+	{
+		_lastFrameVelocityValid = false;
+		_acceleration = 0f;
+	}
+
+	protected override void OnValuesChanged()
+	{
+		// the knob is in milliseconds
+		_leadSeconds = _v[ LeadTime ] / 1000f;
+	}
 
 	public override float Process( in FFBTickContext ctx, float inputA, float inputB )
 	{
+		if ( !ctx.IsOnTrack )
+		{
+			_lastFrameVelocityValid = false;
+			_acceleration = 0f;
+
+			return 0f;
+		}
+
+		// the velocity telemetry changes once per 60 Hz frame, so the acceleration is taken frame to frame (at
+		// the first sub-tick of each frame) and held across the frame's six sub-ticks
+		if ( ctx.SampleIndex == 0 )
+		{
+			_acceleration = _lastFrameVelocityValid ? ( ctx.SteeringWheelVelocity - _lastFrameVelocity ) * FramesPerSecond : 0f;
+			_lastFrameVelocity = ctx.SteeringWheelVelocity;
+			_lastFrameVelocityValid = true;
+		}
+
+		var leadVelocity = ctx.SteeringWheelVelocity + _acceleration * _leadSeconds;
+
 		// negated: iRacing's angle is positive counterclockwise, while the output convention needs the
 		// opposite sign to RESIST wheel motion (matching the old DirectInput-axis-derived friction)
-		return ctx.IsOnTrack ? -ctx.SteeringWheelVelocity / MathF.Tau * ctx.MaxForce * _v[ Strength ] : 0f;
+		return -leadVelocity / MathF.Tau * ctx.MaxForce * _v[ Strength ];
 	}
 }
 

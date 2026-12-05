@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>स्पीड गेन</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>स्टीयरिंग कोण गेन</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>रोड टेक्सचर</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>अधिकतम गति पर गेन</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>न्यूनतम कोण</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>अधिकतम कोण</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>न्यूनतम कोण पर गेन</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>अधिकतम कोण पर गेन</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>लीड टाइम</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>एक पोल</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>कार की गति के साथ सिग्नल को स्केल करता है — कार की रफ़्तार बढ़ने पर फ़ोर्स को धीरे-धीरे बढ़ाएँ या घटाएँ।</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>स्टीयरिंग व्हील कितना घुमाया गया है उसके अनुसार सिग्नल को स्केल करता है — उदाहरण के लिए, सीधे हिस्सों पर कम सड़क टेक्सचर और मोड़ों में पूरा डिटेल।</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>एक गड़गड़ाहट जो कार के साथ तेज़ होती है, सड़क की सतह की बनावट जैसी — खड़ी कार में मौन।</value>

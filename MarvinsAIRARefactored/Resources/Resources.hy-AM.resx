@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Արագության ուժեղացում</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Ղեկի անկյան ուժեղացում</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Ճանապարհի հյուսվածք</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Ուժեղացում առավելագույն արագությամբ</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Նվազագույն անկյուն</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Առավելագույն անկյուն</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Ուժեղացում նվազագույն անկյան դեպքում</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Ուժեղացում առավելագույն անկյան դեպքում</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Առաջանցման ժամանակ</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Մեկ բևեռ</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Ազդանշանը մասշտաբավորում է մեքենայի արագությամբ. ուժերը սահուն միացրեք կամ անջատեք՝ մեքենայի արագանալուն զուգընթաց։</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Փոխում է ազդանշանի մակարդակը՝ ըստ ղեկի պտտման չափի — օրինակ՝ ուղիղ հատվածներում ճանապարհի ավելի քիչ հյուսվածք և շրջադարձերում լիարժեք մանրամասներ։</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Դղրդյուն, որն արագանում է մեքենայի հետ՝ ինչպես ճանապարհի ծածկույթի հյուսվածք. լուռ է կանգնած ժամանակ։</value>

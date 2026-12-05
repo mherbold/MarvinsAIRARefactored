@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>كسب السرعة</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>كسب زاوية التوجيه</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>ملمس الطريق</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>الكسب عند السرعة القصوى</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>الزاوية الدنيا</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>الزاوية القصوى</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>الكسب عند الزاوية الدنيا</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>الكسب عند الزاوية القصوى</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>زمن التقديم</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>قطب واحد</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>يغيّر مقدار الإشارة حسب سرعة السيارة — لإظهار القوى أو إخفائها تدريجيًا مع تسارع السيارة.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>يغيّر مستوى الإشارة حسب مقدار تدوير المقود — مثلاً، ملمس طريق أقل على الخطوط المستقيمة وتفاصيل كاملة في المنعطفات.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>هدير يتسارع مع سرعة السيارة، مثل ملمس سطح الطريق — صامت أثناء التوقف.</value>

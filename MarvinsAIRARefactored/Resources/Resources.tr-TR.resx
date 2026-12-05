@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Hız kazancı</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Direksiyon açısı kazancı</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Yol dokusu</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Maksimum hızda kazanç</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimum açı</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maksimum açı</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Minimum açıda kazanç</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Maksimum açıda kazanç</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Öngörü süresi</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Tek kutuplu</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Sinyali araç hızıyla ölçekler — araç hızlandıkça kuvvetleri kademeli olarak devreye alın veya çıkarın.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Sinyali direksiyonun ne kadar çevrildiğine göre ölçekler — örneğin düzlüklerde daha az yol dokusu, virajlarda tam ayrıntı.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Araçla birlikte hızlanan, yol yüzeyi dokusu gibi bir gümbürtü — araç park halindeyken sessizdir.</value>

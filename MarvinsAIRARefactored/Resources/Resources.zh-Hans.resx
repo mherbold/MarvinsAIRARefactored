@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>速度增益</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>转向角增益</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>路面纹理</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>最高速度增益</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>最小角度</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>最大角度</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>最小角度增益</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>最大角度增益</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>超前时间</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>一阶</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>根据车速缩放信号——让力随着车速升高而淡入或淡出。</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>根据方向盘转动的幅度缩放信号——例如，在直道上减少路面纹理，在弯道中保留全部细节。</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>随车速加快的隆隆振动，如同路面纹理——停车时静音。</value>

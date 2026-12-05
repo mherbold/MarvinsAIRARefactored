@@ -1128,6 +1128,7 @@ public class RacingWheel
 		public readonly bool UsingTorqueData;
 		public readonly float VelocityMS;
 		public readonly float VelocityY;
+		public readonly float YawRate;
 		public readonly float SteeringWheelAngle;
 		public readonly float SteeringWheelAngleMax;
 		public readonly float SteeringWheelVelocity;
@@ -1200,6 +1201,7 @@ public class RacingWheel
 			UsingTorqueData = usingTorqueData;
 			VelocityMS = simulator.Velocity;
 			VelocityY = simulator.VelocityY;
+			YawRate = simulator.YawRate;
 			SteeringWheelAngle = steeringWheelAngle;
 			SteeringWheelAngleMax = steeringWheelAngleMax;
 			SteeringWheelVelocity = steeringWheelVelocity;
@@ -1249,6 +1251,7 @@ public class RacingWheel
 			usingTorqueData: frameContext.UsingTorqueData,
 			velocityMS: frameContext.VelocityMS,
 			velocityY: frameContext.VelocityY,
+			yawRate: frameContext.YawRate,
 			steeringWheelAngle: frameContext.SteeringWheelAngle,
 			steeringWheelAngleMax: frameContext.SteeringWheelAngleMax,
 			steeringWheelVelocity: frameContext.SteeringWheelVelocity,

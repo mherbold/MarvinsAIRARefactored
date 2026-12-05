@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Guany segons la velocitat</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Guany segons l&apos;angle de direcció</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Textura de carretera</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Guany a velocitat màxima</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Angle mínim</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Angle màxim</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Guany a l&apos;angle mínim</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Guany a l&apos;angle màxim</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Temps d&apos;avançament</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Un pol</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Escala el senyal amb la velocitat del cotxe — feu aparèixer o desaparèixer forces a mesura que el cotxe agafa velocitat.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Escala el senyal segons quant està girat el volant — per exemple, menys textura de la carretera a les rectes i tot el detall als revolts.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Un retruny que s'accelera amb el cotxe, com la textura de l'asfalt — silenciós amb el cotxe aturat.</value>

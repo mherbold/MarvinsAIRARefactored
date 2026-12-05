@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>הגבר מהירות</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>הגבר זווית היגוי</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>מרקם כביש</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>הגבר במהירות מקסימלית</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>זווית מינימלית</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>זווית מקסימלית</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>הגבר בזווית מינימלית</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>הגבר בזווית מקסימלית</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>זמן הקדמה</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>קוטב אחד</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>משנה את עוצמת האות לפי מהירות המכונית — הכניסו או הוציאו כוחות בהדרגה ככל שהמכונית מאיצה.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>משנה את עוצמת האות לפי מידת סיבוב ההגה — למשל, פחות מרקם כביש בישורות ופירוט מלא בפניות.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>רעד שמתגבר עם מהירות המכונית, כמו מרקם פני הכביש — שקט בעמידה.</value>

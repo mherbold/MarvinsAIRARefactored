@@ -1942,6 +1942,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>速度ゲイン</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>舵角ゲイン</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>ロードテクスチャ</value>
   </data>
@@ -2010,6 +2013,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>最高速度時ゲイン</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>最小角度</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>最大角度</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>最小角度時ゲイン</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>最大角度時ゲイン</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>先行時間</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>1 ポール</value>
@@ -2367,6 +2385,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>車速に応じて信号をスケールします。速度の上昇に合わせて力をフェードイン/フェードアウトできます。</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>ハンドルの切れ角に応じて信号を調整します — 例えば、直線では路面テクスチャを抑え、コーナーではディテールをそのまま残します。</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>車速とともに速くなるランブルで、路面のテクスチャーのような感触です。停車中は無音です。</value>

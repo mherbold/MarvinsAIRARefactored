@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Kiirusepõhine võimendus</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Roolinurgapõhine võimendus</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Tee tekstuur</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Võimendus maks. kiirusel</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimaalne nurk</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maksimaalne nurk</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Võimendus min. nurga juures</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Võimendus maks. nurga juures</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Ennetusaeg</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Ühepooluseline</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Skaleerib signaali auto kiiruse järgi — too jõude sujuvalt sisse või välja, kui auto kiirus kasvab.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Skaleerib signaali vastavalt sellele, kui palju rool on keeratud — näiteks vähem teekatte tekstuuri sirgetel ja täielik detail kurvides.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Mürin, mis kiireneb koos autoga, nagu teekatte tekstuur — vaikne, kui auto seisab.</value>

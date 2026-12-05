@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>속도 게인</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>조향각 게인</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>노면 텍스처</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>최대 속도 게인</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>최소 각도</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>최대 각도</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>최소 각도 게인</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>최대 각도 게인</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>선행 시간</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>1폴</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>차량 속도에 따라 신호를 스케일합니다. 속도가 올라감에 따라 힘을 서서히 켜거나 끌 수 있습니다.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>휠을 돌린 정도에 따라 신호를 조절합니다 — 예를 들어 직선에서는 노면 질감을 줄이고 코너에서는 디테일을 그대로 유지합니다.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>차 속도와 함께 빨라지는 럼블로, 노면 텍스처 같은 느낌입니다. 정차 중에는 무음입니다.</value>

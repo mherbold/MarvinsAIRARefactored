@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Zesílení podle rychlosti</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Zesílení podle úhlu natočení</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Textura vozovky</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Zesílení při max. rychlosti</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimální úhel</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maximální úhel</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Zesílení při min. úhlu</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Zesílení při max. úhlu</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Čas předstihu</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Jeden pól</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Škáluje signál podle rychlosti vozu — plynule zesiluje nebo zeslabuje síly s rostoucí rychlostí.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Mění sílu signálu podle toho, jak moc je volant natočený — například méně textury vozovky na rovinkách a plné detaily v zatáčkách.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Chvění zrychlující spolu s autem, jako textura povrchu vozovky — ve stoje je ticho.</value>

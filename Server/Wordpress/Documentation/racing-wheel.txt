@@ -738,6 +738,10 @@
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
 <li><strong>Strength</strong> — 0% to 100%, OFF at 0%. Default: 100% (the built-in graphs ship it at 5%)</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Lead time</strong> — 0 to 100 ms, OFF at 0. The steering telemetry arrives a few frames late, and a damper that lags the wheel can push it into an oscillation instead of calming it. Lead time looks ahead by this much to cancel the delay. Default: 50 ms</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -1060,7 +1064,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Effects sit in the chain like a processing module, but what they do depends on what the car is doing. The three protection and speed modules carry a test button; the steering-effect forces follow their effect over on the <a href="https://mairapp.com/home/documentation/advanced/steering-effects/" data-type="page" data-id="166">Steering Effects</a> page and go inert if it is switched off there.</p>
+<p>Effects sit in the chain like a processing module, but what they do depends on what the car is doing. The protection and gain modules carry a test button; the steering-effect forces follow their effect over on the <a href="https://mairapp.com/home/documentation/advanced/steering-effects/" data-type="page" data-id="166">Steering Effects</a> page and go inert if it is switched off there.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"setting"} -->
@@ -1091,6 +1095,36 @@
 
 <!-- wp:paragraph -->
 <p>The test button pins the preview to the minimum speed end of the ramp, so you can inspect the parked behaviour whatever speed the recording was made at.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"setting"} -->
+<p class="setting">Steering angle gain</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Scales the signal with how far the wheel is turned, in either direction. The typical use is road texture: put it on the detail path (right after <strong>Detail gain</strong> in a clone of a low latency graph) with a gain below 1.00x at the minimum angle, and the buzz on straights calms down while corners keep their full detail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Minimum angle</strong> — 0 to 180°. Steering wheel rotation away from center where the ramp starts. Default: 5°</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Maximum angle</strong> — 0 to 360°. Where the ramp ends. Default: 30°</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Gain at min angle</strong> — 0.00x to 2.00x. Default: 1.00x</li>
+<!-- /wp:list-item -->
+
+<!-- wp:list-item -->
+<li><strong>Gain at max angle</strong> — 0.00x to 2.00x. Default: 1.00x</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The angles are steering wheel degrees, so a car with a lot of steering lock needs larger angles than one with very little. The test button pins the preview to the minimum angle end of the ramp.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"setting"} -->

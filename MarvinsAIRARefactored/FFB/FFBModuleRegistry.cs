@@ -55,6 +55,7 @@ public static class FFBModuleRegistry
 	public const string EngineRPMVibrationType = "EngineRPMVibration";
 
 	public const string SpeedGainType = "SpeedGain";
+	public const string SteeringAngleGainType = "SteeringAngleGain";
 	public const string DynamicDampingType = "DynamicDamping";
 	public const string RoadTextureType = "RoadTexture";
 	public const string SlipTextureType = "SlipTexture";
@@ -197,7 +198,10 @@ public static class FFBModuleRegistry
 
 			Descriptor( SourceWheelVelocityType, 0, () => new SourceWheelVelocityModule(), isSource: true, settings:
 			[
-				Knob( "Strength", 0f, 1f, 1f, 0.01f, F.WithOff( F.Percent() ) )
+				Knob( "Strength", 0f, 1f, 1f, 0.01f, F.WithOff( F.Percent() ) ),
+
+				// extrapolates the stale telemetry velocity forward so the damper doesn't lag the wheel (see the module)
+				Knob( "LeadTime", 0f, 100f, 50f, 5f, F.WithOff( F.Number( 0, "MillisecondsUnits" ) ) )
 			] ),
 
 			Descriptor( SourceFrictionType, 0, () => new SourceFrictionModule(), isSource: true, settings:
@@ -305,6 +309,15 @@ public static class FFBModuleRegistry
 				Knob( "MaxSpeed", 0f, 100f, 30f, 1f, F.Number( 0, "MPSUnits" ) ),
 				Knob( "GainAtMin", 0f, 2f, 1f, 0.05f, F.Multiplier( 2 ), breakRow: true ),
 				Knob( "GainAtMax", 0f, 2f, 1f, 0.05f, F.Multiplier( 2 ) )
+			] ),
+
+			// angles are steering wheel rotation away from center (either direction), in degrees
+			Descriptor( SteeringAngleGainType, 1, () => new SteeringAngleGainModule(), category: FFBModuleCategory.Effect, canTest: true, settings:
+			[
+				Knob( "MinAngle", 0f, 180f, 5f, 1f, F.Number( 0, "Degrees" ) ),
+				Knob( "MaxAngle", 0f, 360f, 30f, 1f, F.Number( 0, "Degrees" ) ),
+				Knob( "GainAtMinAngle", 0f, 2f, 1f, 0.05f, F.Multiplier( 2 ), breakRow: true ),
+				Knob( "GainAtMaxAngle", 0f, 2f, 1f, 0.05f, F.Multiplier( 2 ) )
 			] ),
 
 			Descriptor( DynamicDampingType, 1, () => new DynamicDampingModule(), category: FFBModuleCategory.Effect, settings:

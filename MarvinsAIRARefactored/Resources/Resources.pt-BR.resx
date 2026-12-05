@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Ganho por velocidade</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Ganho por ângulo de direção</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Textura da pista</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Ganho na velocidade máxima</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Ângulo mínimo</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Ângulo máximo</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Ganho no ângulo mínimo</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Ganho no ângulo máximo</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Tempo de antecipação</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Um polo</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Escala o sinal conforme a velocidade do carro — introduza ou remova forças gradualmente à medida que o carro ganha velocidade.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Ajusta o sinal conforme o quanto o volante está girado — por exemplo, menos textura da pista nas retas e todo o detalhe nas curvas.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Um ronco que acelera junto com o carro, como a textura do asfalto — silencioso com o carro parado.</value>

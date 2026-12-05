@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>เกนตามความเร็ว</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>เกนตามมุมพวงมาลัย</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>พื้นผิวถนน</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>เกนที่ความเร็วสูงสุด</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>มุมต่ำสุด</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>มุมสูงสุด</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>เกนที่มุมต่ำสุด</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>เกนที่มุมสูงสุด</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>เวลานำหน้า</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>หนึ่งโพล</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>ปรับสเกลสัญญาณตามความเร็วรถ — ค่อย ๆ เพิ่มหรือลดแรงเมื่อรถเร็วขึ้น</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>ปรับระดับสัญญาณตามระยะที่หมุนพวงมาลัย — เช่น ลดพื้นผิวถนนบนทางตรง และคงรายละเอียดเต็มที่ในโค้ง</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>แรงสั่นสะเทือนที่เร็วขึ้นตามความเร็วรถ เหมือนพื้นผิวถนน — เงียบเมื่อจอดอยู่</value>

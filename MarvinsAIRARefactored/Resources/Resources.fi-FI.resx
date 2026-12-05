@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Nopeusvahvistus</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Ohjauskulmavahvistus</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Tietekstuuri</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Vahvistus maksimivauhdissa</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimikulma</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maksimikulma</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Vahvistus minimikulmassa</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Vahvistus maksimikulmassa</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Ennakointiaika</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Yksinapainen</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Skaalaa signaalia auton nopeuden mukaan — häivytä voimia sisään tai ulos vauhdin kasvaessa.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Skaalaa signaalia sen mukaan, kuinka paljon rattia on käännetty — esimerkiksi vähemmän tienpinnan tuntumaa suorilla ja täysi yksityiskohta mutkissa.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Jyrinä, joka kiihtyy auton mukana, kuin tienpinnan tekstuuri — hiljaa auton seistessä.</value>

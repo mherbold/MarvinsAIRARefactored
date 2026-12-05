@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Усилване според скоростта</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Усилване според ъгъла на волана</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Текстура на пътя</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Усилване при макс. скорост</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Минимален ъгъл</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Максимален ъгъл</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Усилване при мин. ъгъл</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Усилване при макс. ъгъл</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Време на изпреварване</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Един полюс</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Мащабира сигнала според скоростта на колата — плавно усилва или заглушава силите с набирането на скорост.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Мащабира сигнала според това колко е завъртян воланът — например по-малко текстура на пътя по правите и пълни детайли в завоите.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Тътен, който се ускорява заедно с колата, като текстура на пътната настилка — тих на място.</value>

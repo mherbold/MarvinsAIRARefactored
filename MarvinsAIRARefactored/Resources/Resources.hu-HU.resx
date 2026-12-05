@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Sebességfüggő erősítés</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Kormányszögfüggő erősítés</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Út textúra</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Erősítés max. sebességnél</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimális szög</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maximális szög</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Erősítés min. szögnél</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Erősítés max. szögnél</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Előretartási idő</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Egypólusú</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>A jelet az autó sebességével skálázza — az erők fokozatosan erősödnek vagy halkulnak gyorsulás közben.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>A jelet aszerint skálázza, mennyire van elfordítva a kormány — például kevesebb útfelület-textúra az egyeneseken és teljes részletesség a kanyarokban.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Az autóval együtt gyorsuló morajlás, mint az útfelület textúrája — álló helyzetben néma.</value>

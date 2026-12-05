@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Wzmocnienie od prędkości</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Wzmocnienie od kąta skrętu</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Tekstura drogi</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Wzmocnienie przy maks. prędkości</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Kąt minimalny</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Kąt maksymalny</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Wzmocnienie przy min. kącie</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Wzmocnienie przy maks. kącie</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Czas wyprzedzenia</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Jeden biegun</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Skaluje sygnał wraz z prędkością auta — płynnie wzmacniaj lub wyciszaj siły w miarę rozpędzania.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Skaluje sygnał zależnie od tego, jak mocno skręcona jest kierownica — na przykład mniej tekstury nawierzchni na prostych i pełne detale w zakrętach.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Pomruk przyspieszający wraz z autem, jak faktura nawierzchni — cichy na postoju.</value>

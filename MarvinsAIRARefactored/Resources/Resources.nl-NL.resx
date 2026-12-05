@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Snelheids-gain</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Stuurhoek-gain</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Wegtextuur</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Gain bij max. snelheid</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimale hoek</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maximale hoek</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Gain bij min. hoek</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Gain bij max. hoek</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Voorlooptijd</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Eenpolig</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Schaalt het signaal met de snelheid van de auto — laat krachten geleidelijk op- of afbouwen naarmate de auto sneller gaat.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Schaalt het signaal naar hoe ver het stuur is gedraaid — bijvoorbeeld minder wegtextuur op rechte stukken en volledig detail in bochten.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Een gerommel dat met de auto mee versnelt, als de textuur van het wegdek — stil bij stilstand.</value>

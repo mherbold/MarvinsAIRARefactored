@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Gain selon la vitesse</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Gain selon l&apos;angle de braquage</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Texture de route</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Gain à vitesse maximale</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Angle minimal</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Angle maximal</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Gain à l&apos;angle minimal</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Gain à l&apos;angle maximal</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Temps d&apos;avance</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Un pôle</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Module le signal selon la vitesse de la voiture — pour faire apparaître ou disparaître des forces à mesure que la voiture accélère.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Ajuste le signal selon l&apos;angle de rotation du volant — par exemple, moins de texture de la route dans les lignes droites et tout le détail dans les virages.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Un grondement qui s'accélère avec la voiture, comme la texture du revêtement — silencieux à l'arrêt.</value>

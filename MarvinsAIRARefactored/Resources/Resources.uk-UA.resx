@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Підсилення від швидкості</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Підсилення від кута повороту керма</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Текстура дороги</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Підсилення на макс. швидкості</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Мінімальний кут</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Максимальний кут</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Підсилення при мін. куті</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Підсилення при макс. куті</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Час випередження</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Один полюс</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Масштабує сигнал зі швидкістю авто — плавно підсилює або приглушує сили в міру розгону.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Масштабує сигнал залежно від того, наскільки повернуте кермо — наприклад, менше текстури дороги на прямих і повна деталізація в поворотах.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Гуркіт, що прискорюється разом з авто, наче текстура дорожнього покриття — тихий на місці.</value>

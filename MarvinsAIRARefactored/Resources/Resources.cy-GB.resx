@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Gain cyflymder</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Gain ongl llywio</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Gwead ffordd</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Gain ar gyflymder mwyafswm</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Ongl lleiafswm</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Ongl mwyafswm</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Gain ar ongl lleiafswm</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Gain ar ongl mwyafswm</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Amser blaen</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Un pôl</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Yn graddio'r signal gyda chyflymder y car — pylwch rymoedd i mewn neu allan wrth i'r car gyflymu.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Yn graddio&apos;r signal yn ôl faint mae&apos;r olwyn wedi&apos;i throi — er enghraifft, llai o wead ffordd ar y sythion a manylder llawn yn y troeon.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Rymblan sy'n cyflymu gyda'r car, fel gwead wyneb y ffordd — yn dawel pan fo'r car wedi'i barcio.</value>

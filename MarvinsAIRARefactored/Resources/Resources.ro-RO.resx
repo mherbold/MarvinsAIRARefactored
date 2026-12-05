@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Amplificare după viteză</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Amplificare după unghiul de virare</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Textură drum</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Amplificare la viteză maximă</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Unghi minim</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Unghi maxim</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Amplificare la unghi minim</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Amplificare la unghi maxim</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Timp de anticipare</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Un pol</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Scalează semnalul cu viteza mașinii — atenuează sau amplifică treptat forțele pe măsură ce mașina prinde viteză.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Scalează semnalul după cât de mult este rotit volanul — de exemplu, mai puțină textură a drumului pe linii drepte și detalii complete în viraje.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Un huruit care se accelerează odată cu mașina, ca textura asfaltului — tăcut când mașina stă pe loc.</value>

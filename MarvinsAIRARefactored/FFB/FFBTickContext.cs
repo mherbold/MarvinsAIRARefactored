@@ -80,6 +80,7 @@ public readonly struct FFBTickContext
 
 	public readonly float VelocityMS;
 	public readonly float VelocityY;
+	public readonly float YawRate;                 // rad/s from 60 Hz telemetry; positive = counterclockwise (turning left)
 	public readonly float SteeringWheelAngle;
 	public readonly float SteeringWheelAngleMax;
 	public readonly float SteeringWheelVelocity;   // rad/s from 60 Hz telemetry (rotation-range independent); positive = counterclockwise
@@ -124,6 +125,7 @@ public readonly struct FFBTickContext
 		bool usingTorqueData,
 		float velocityMS,
 		float velocityY,
+		float yawRate,
 		float steeringWheelAngle,
 		float steeringWheelAngleMax,
 		float steeringWheelVelocity,
@@ -158,6 +160,7 @@ public readonly struct FFBTickContext
 		UsingTorqueData = usingTorqueData;
 		VelocityMS = velocityMS;
 		VelocityY = velocityY;
+		YawRate = yawRate;
 		SteeringWheelAngle = steeringWheelAngle;
 		SteeringWheelAngleMax = steeringWheelAngleMax;
 		SteeringWheelVelocity = steeringWheelVelocity;
@@ -223,6 +226,7 @@ public readonly struct FFBTickContext
 			usingTorqueData: true,
 			velocityMS: recordingData.VelocityMS,
 			velocityY: recordingData.VelocityY,
+			yawRate: recordingData.YawRate,   // the recorded 360 Hz sample (0 in recordings older than v4)
 			steeringWheelAngle: recordingData.SteeringWheelAngle,
 			steeringWheelAngleMax: recordingData.SteeringWheelAngleMax,
 			steeringWheelVelocity: recordingData.SteeringWheelVelocity,

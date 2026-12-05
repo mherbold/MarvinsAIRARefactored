@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Hastigheds gain</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Styrevinkel-gain</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Vej tekstur</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Gain ved max. hastighed</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimum vinkel</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maximum vinkel</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Gain ved min. vinkel</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Gain ved max. vinkel</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Forløbstid</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Enpolet</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Skalerer signalet med bilens hastighed — lad kræfter tone ind eller ud, efterhånden som bilen kommer op i fart.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Skalerer signalet efter hvor meget rattet er drejet — for eksempel mindre vejtekstur på langsiderne og fuld detalje i svingene.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>En rumlen, der tager til med farten, som vejbanens tekstur — tavs, når bilen holder stille.</value>

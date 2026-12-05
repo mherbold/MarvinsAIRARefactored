@@ -234,6 +234,9 @@ public sealed class OversteerForceModule : FFBModule
 	private const int Strength = 2;
 	private const int Curve = 3;
 
+	// IncreaseForce's push direction ramps in over this much yaw rate (~3°/s) so it can't chatter as the rotation reverses
+	private const float DirectionRampRadiansPerSecond = 0.05f;
+
 	private float _curvePower;
 
 	private EffectInterpolator _effectInterpolator;
@@ -260,7 +263,16 @@ public sealed class OversteerForceModule : FFBModule
 					return MathZ.Lerp( inputA, 0f, MathZ.Saturate( constantForceTorque ) );
 
 				case RacingWheel.ConstantForceDirection.IncreaseForce:
-					return inputA + MathF.CopySign( constantForceTorque, ctx.VelocityY ) * ctx.MaxForce;
+				{
+					// push toward countersteer, i.e. against the car's rotation: yaw rate is counterclockwise-positive
+					// like the output torque, so the push takes the opposite sign. (This used to follow the sign of
+					// VelocityY, which points into the turn in slow corners and mild slides where the rear still
+					// tracks inside the front, so the push pulled the wheel further into the spin.) Yaw keeps its
+					// direction after the driver countersteers past center, which the steering angle would not.
+					var rotationDirection = Math.Clamp( ctx.YawRate / DirectionRampRadiansPerSecond, -1f, 1f );
+
+					return inputA - constantForceTorque * rotationDirection * ctx.MaxForce;
+				}
 			}
 		}
 
@@ -331,6 +343,36 @@ public sealed class SpeedGainModule : FFBModule
 		var velocityMS = ( ctx.IsPreview && TestActive ) ? _v[ MinSpeed ] : ctx.VelocityMS;
 
 		var t = MathZ.InverseLerp( _v[ MinSpeed ], _v[ MaxSpeed ], velocityMS );
+
+		return inputA * MathZ.Lerp( _v[ GainAtMin ], _v[ GainAtMax ], t );
+	}
+}
+
+/// <summary>
+/// Steering-angle-ramped gain: scales the signal from <c>GainAtMin</c> at/below <c>MinAngle</c> to
+/// <c>GainAtMax</c> at/above <c>MaxAngle</c> (both in degrees of steering wheel rotation away from center, either
+/// direction). The typical use is taming road texture on straights while keeping full detail in corners — put it
+/// on the detail path with a gain below 1 at the straight-ahead end. Defaults are unity (no effect).
+/// The angle is the sim's 60 Hz SteeringWheelAngle, so the gain moves in 60 Hz steps; with a sensible angle ramp
+/// (tens of degrees) each step is tiny. The preview replay uses the recording's real steering angle; the test
+/// toggle pins the preview to min angle so the straight-ahead end of the ramp can be inspected.
+/// </summary>
+public sealed class SteeringAngleGainModule : FFBModule
+{
+	private const int MinAngle = 1;
+	private const int MaxAngle = 2;
+	private const int GainAtMin = 3;
+	private const int GainAtMax = 4;
+
+	private const float RadiansToDegrees = 180f / MathF.PI;
+
+	public override void Reset() { }
+
+	public override float Process( in FFBTickContext ctx, float inputA, float inputB )
+	{
+		var steeringAngleDegrees = ( ctx.IsPreview && TestActive ) ? _v[ MinAngle ] : MathF.Abs( ctx.SteeringWheelAngle ) * RadiansToDegrees;
+
+		var t = MathZ.InverseLerp( _v[ MinAngle ], _v[ MaxAngle ], steeringAngleDegrees );
 
 		return inputA * MathZ.Lerp( _v[ GainAtMin ], _v[ GainAtMax ], t );
 	}

@@ -1939,6 +1939,9 @@
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Ātruma pastiprinājums</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Stūres leņķa pastiprinājums</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Ceļa tekstūra</value>
   </data>
@@ -2007,6 +2010,21 @@
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Pastiprinājums pie maks. ātruma</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimālais leņķis</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maksimālais leņķis</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Pastiprinājums pie min. leņķa</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Pastiprinājums pie maks. leņķa</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Apsteidzes laiks</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Vienpolu</value>
@@ -2364,6 +2382,9 @@
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Mērogo signālu atkarībā no auto ātruma — pakāpeniski ievadiet vai izvadiet spēkus, auto paātrinoties.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Mērogo signālu atkarībā no tā, cik daudz stūre ir pagriezta — piemēram, mazāk ceļa tekstūras taisnēs un pilna detalizācija līkumos.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Rūkoņa, kas paātrinās līdz ar auto, kā ceļa seguma tekstūra — klusē, kad auto stāv.</value>

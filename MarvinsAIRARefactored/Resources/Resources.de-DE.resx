@@ -1942,6 +1942,9 @@ Hier ist der Link zum Spenden:</value>
   <data name="FFBModuleSpeedGain" xml:space="preserve">
     <value>Geschwindigkeits-Gain</value>
   </data>
+  <data name="FFBModuleSteeringAngleGain" xml:space="preserve">
+    <value>Lenkwinkel-Gain</value>
+  </data>
   <data name="FFBModuleRoadTexture" xml:space="preserve">
     <value>Straßentextur</value>
   </data>
@@ -2010,6 +2013,21 @@ Hier ist der Link zum Spenden:</value>
   </data>
   <data name="FFBSettingGainAtMax" xml:space="preserve">
     <value>Gain bei max. Geschwindigkeit</value>
+  </data>
+  <data name="FFBSettingMinAngle" xml:space="preserve">
+    <value>Minimaler Winkel</value>
+  </data>
+  <data name="FFBSettingMaxAngle" xml:space="preserve">
+    <value>Maximaler Winkel</value>
+  </data>
+  <data name="FFBSettingGainAtMinAngle" xml:space="preserve">
+    <value>Gain bei min. Winkel</value>
+  </data>
+  <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
+    <value>Gain bei max. Winkel</value>
+  </data>
+  <data name="FFBSettingLeadTime" xml:space="preserve">
+    <value>Vorhaltezeit</value>
   </data>
   <data name="OnePole" xml:space="preserve">
     <value>Einpolig</value>
@@ -2367,6 +2385,9 @@ Hier ist der Link zum Spenden:</value>
   </data>
   <data name="FFBModuleDescriptionSpeedGain" xml:space="preserve">
     <value>Skaliert das Signal mit der Fahrzeuggeschwindigkeit — blendet Kräfte mit zunehmendem Tempo ein oder aus.</value>
+  </data>
+  <data name="FFBModuleDescriptionSteeringAngleGain" xml:space="preserve">
+    <value>Skaliert das Signal danach, wie weit das Lenkrad eingeschlagen ist — zum Beispiel weniger Straßentextur auf Geraden und volle Details in Kurven.</value>
   </data>
   <data name="FFBModuleDescriptionRoadTexture" xml:space="preserve">
     <value>Ein Grollen, das mit dem Auto schneller wird, wie die Textur der Fahrbahnoberfläche — still im Stand.</value>
