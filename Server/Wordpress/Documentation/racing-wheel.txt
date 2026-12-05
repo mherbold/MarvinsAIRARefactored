@@ -1259,7 +1259,7 @@
 
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
-<li><strong>Direction</strong> — Default: Increase force</li>
+<li><strong>Direction</strong> — Increase force pushes the wheel toward countersteer (against the car's rotation), even after you've countersteered past center. Default: Increase force</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
