@@ -134,22 +134,26 @@ SSH/scp (Git Bash), always `-o BatchMode=yes` (first connect also
 
 ```bash
 KEY="C:\Users\marvi\Downloads\LightsailDefaultKey-us-west-2.pem"
-HOST="bitnami@100.23.1.111"
-WP="--path=/opt/bitnami/wordpress"
+HOST="admin@100.23.1.111"
+WP="--path=/var/www/html"
 ```
+
+The box is instance `MAIRA-2026` (Lightsail WordPress blueprint, migrated off
+Bitnami 2026-12-13). WP-CLI runs as the web user: `sudo -u www-data wp ...`. If
+SSH times out, Marvin's home IP probably changed: see [[mairapp-server]].
 
 For each changed doc (`<slug>` = filename stem, `<id>` from the map below):
 
 ```bash
 # 1. Back up the current live content OUTSIDE the repo (rollback safety)
-ssh -o BatchMode=yes -i "$KEY" "$HOST" "sudo wp post get <id> --field=post_content $WP" \
+ssh -o BatchMode=yes -i "$KEY" "$HOST" "sudo -u www-data wp post get <id> --field=post_content $WP" \
   > "<scratchpad>/wp-backup-<id>-<slug>.html"
 
 # 2. Ship the file, strip CRLF -> LF (repo working copies are CRLF), update verbatim
-scp -o BatchMode=yes -i "$KEY" "<repo>/Server/Wordpress/Documentation/<slug>.txt" "$HOST:/home/bitnami/<slug>.txt"
+scp -o BatchMode=yes -i "$KEY" "<repo>/Server/Wordpress/Documentation/<slug>.txt" "$HOST:/home/admin/<slug>.txt"
 ssh -o BatchMode=yes -i "$KEY" "$HOST" \
   "sed 's/\r$//' ~/<slug>.txt > ~/<slug>.lf.txt \
-   && sudo wp post update <id> ~/<slug>.lf.txt $WP \
+   && sudo -u www-data wp post update <id> ~/<slug>.lf.txt $WP \
    && rm ~/<slug>.txt ~/<slug>.lf.txt"
 ```
 
@@ -199,7 +203,7 @@ its id.)
 
 ```bash
 # Compare live post_content to the LF source; must be byte-identical.
-ssh -o BatchMode=yes -i "$KEY" "$HOST" "sudo wp post get <id> --field=post_content $WP" \
+ssh -o BatchMode=yes -i "$KEY" "$HOST" "sudo -u www-data wp post get <id> --field=post_content $WP" \
   > "<scratchpad>/wp-live-<id>.txt"
 sed 's/\r$//' "<repo>/Server/Wordpress/Documentation/<slug>.txt" > "<scratchpad>/<slug>.lf.txt"
 cmp "<scratchpad>/wp-live-<id>.txt" "<scratchpad>/<slug>.lf.txt"

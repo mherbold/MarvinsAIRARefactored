@@ -1,7 +1,7 @@
 <?php
 
 // Standalone version-check endpoint for mairapp.com. NOT a WordPress file.
-// Deploy to /opt/bitnami/wordpress/get-current-version/index.php on the Lightsail server.
+// Deploy to /var/www/html/get-current-version/index.php on the Lightsail server.
 // It is served directly by Apache because this is a real directory in the docroot, so
 // WordPress's permalink rewrite (which only rewrites non-file/non-dir paths) never touches it.
 

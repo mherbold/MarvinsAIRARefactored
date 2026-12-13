@@ -1,7 +1,7 @@
 <?php
 
 // MAIRA user-metrics dashboard. Standalone (bypasses WordPress: real directory in the docroot).
-// Deploy to /opt/bitnami/wordpress/user-metrics/index.php
+// Deploy to /var/www/html/user-metrics/index.php
 //   - default          -> HTML dashboard
 //   - ?format=json     -> the same metrics as JSON (used by the page's auto-refresh poll)
 
@@ -196,6 +196,7 @@ if ( ( $_GET[ 'format' ] ?? '' ) === 'json' )
 	.chartbox.short { height: 240px; }
 	#map { height: 420px; border-radius: 12px; overflow: hidden; }
 	.leaflet-container { background: #0d1017; }
+	.osm-dark { filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%) saturate(50%); }
 	.maplegend { background: rgba(20,25,34,.92); color: var(--text); padding: 8px 10px; border-radius: 8px; font-size: 12px; line-height: 1.5; border: 1px solid var(--line); }
 	.maplegend .row { display: flex; align-items: center; gap: 5px; margin-top: 5px; }
 	.maplegend .row.sz { color: var(--muted); margin-top: 6px; }
@@ -380,8 +381,11 @@ function paintMap(d) {
 	pending.style.display='none'; document.getElementById('map').style.display='block';
 	if (!map) {
 		map = L.map('map', { worldCopyJump:true, attributionControl:true }).setView([25,5], 2);
-		L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-			attribution:'© OpenStreetMap, © CARTO', subdomains:'abcd', maxZoom:7, minZoom:1 }).addTo(map);
+		// OpenStreetMap's own tiles (no API key), darkened in CSS via the "osm-dark" class.
+		// CARTO's dark_all basemap now serves an "API KEY REQUIRED" watermark tile without a key.
+		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+			className:'osm-dark', maxZoom:7, minZoom:1 }).addTo(map);
 		markerLayer = L.layerGroup().addTo(map);
 		addMapLegend();
 	}
