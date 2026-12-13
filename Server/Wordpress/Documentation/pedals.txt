@@ -35,6 +35,10 @@
 <p>[No compatible Simagic pedals found] or Simagic P500/P700/P1000/P2000 Pedals</p>
 <!-- /wp:paragraph -->
 
+<!-- wp:paragraph -->
+<p>Only one app should drive your HPRs at a time. While this is on, MAIRA commands every pedal at least once a second, even when no effect is playing, so it overrides anything else trying to vibrate them. If you drive your HPRs from MAIRA, turn pedal haptics off in iRacing, SimPro Manager, SimHub and Track Impulse. If you'd rather let SimHub or Track Impulse drive them, leave this switch off.</p>
+<!-- /wp:paragraph -->
+
 <!-- wp:paragraph {"className":"default"} -->
 <p class="default">Default: OFF</p>
 <!-- /wp:paragraph -->

@@ -946,7 +946,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Shifts a 360 Hz signal into the future to counteract latency — an adaptive filter that learns each car as you drive, from the torque history plus your steering and the car's motion. It takes a few seconds on track to settle, and then keeps tracking. Place it directly on the 360 Hz source and do any smoothing after it.</p>
+<p>Shifts a 360 Hz signal into the future to counteract latency — an adaptive filter that learns each car as you drive, from the torque history plus your steering and the car's motion. It takes a few seconds on track to settle, and then keeps tracking. Place it directly on the 360 Hz source and follow it with a low-pass filter. The prediction adds high-frequency noise, and that noise is loudest while the force is changing quickly. An adaptive smoother is the wrong tool here: it opens up on fast changes to keep lag low, so it lets most of that noise straight through. A low-pass filter smooths it evenly all the time.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list -->
