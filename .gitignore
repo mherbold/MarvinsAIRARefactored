@@ -413,3 +413,6 @@ Website/.idea/deployment.xml
 
 # Ignore zip Files
 *.zip
+
+# Private server notes (contain IPs and server layout)
+Server/lightsail-migration-plan.md
