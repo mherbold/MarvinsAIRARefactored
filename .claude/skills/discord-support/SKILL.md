@@ -197,7 +197,7 @@ pwsh -NoProfile -File "$( git rev-parse --show-toplevel )/.claude/skills/discord
 
 - A forum post or thread is its own channel: use the thread id shown in its digest heading.
 - To ping someone other than the replied-to author, put `<@userId>` in the text and pass
-  `-PingUserIds <id>`. Nothing else can ping: `@everyone`, `@here` and roles are always blocked.
+  `-PingUserIds <id>` (several people: `-PingUserIds <id1>,<id2>`). Nothing else can ping: `@everyone`, `@here` and roles are always blocked.
 - `-DryRun` prints exactly what would be sent.
 
 Afterwards, list each posted message's link. If Marvin wants more, offer the follow-ups: bug-fix

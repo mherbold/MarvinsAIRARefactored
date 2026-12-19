@@ -14,6 +14,10 @@
 
 .EXAMPLE
   pwsh -File post-discord-reply.ps1 -ChannelId 1379528081458466938 -ReplyToMessageId 1558240813987799152 -ContentFile reply-C1-1.txt
+
+.EXAMPLE
+  pwsh -File post-discord-reply.ps1 -ChannelId 1379528081458466938 -ReplyToMessageId 1558240813987799152 -ContentFile 1.txt -PingUserIds 505464207689383981,206832262061228034
+  (several ids: comma-separated, no spaces needed)
 #>
 [CmdletBinding()]
 param(
@@ -28,6 +32,14 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+
+# `pwsh -File` hands "-PingUserIds 111,222" over as ONE string, not an array, so split every element on commas /
+# whitespace here; that way both the -File form and an in-session array call work. Each id must be a snowflake.
+$PingUserIds = @( $PingUserIds | ForEach-Object { $_ -split '[,\s]+' } | Where-Object { $_ } )
+foreach ( $pingUserId in $PingUserIds )
+{
+	if ( $pingUserId -notmatch '^\d{17,20}$' ) { throw "-PingUserIds: '$pingUserId' is not a Discord user id." }
+}
 
 if ( $ContentFile ) { $Content = Get-Content -Path $ContentFile -Raw -Encoding utf8 }
 if ( -not $Content -or -not $Content.Trim() ) { throw 'Nothing to post: pass -ContentFile or -Content.' }
