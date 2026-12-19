@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Ganho no ângulo máximo</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Tempo de antecipação</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Um polo</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>O firmware da TrophyBoxx está a atualizar</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Ganho por ângulo de direção do detalhe</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduz o detalhe da estrada e pneus enquanto o volante está perto do centro, para que as retas pareçam mais calmas, e repõe a intensidade total à medida que vira para a curva. Ganho no ângulo mínimo define quanto detalhe resta ao conduzir em linha reta.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduz o detalhe da estrada e pneus enquanto o volante está perto do centro, para que as retas pareçam mais calmas, e repõe a intensidade total à medida que vira para a curva. Ganho no ângulo mínimo define quanto detalhe resta ao conduzir em linha reta.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduz o detalhe da estrada e pneus enquanto o volante está perto do centro, para que as retas pareçam mais calmas, e repõe a intensidade total à medida que vira para a curva. Ganho no ângulo mínimo define quanto detalhe resta ao conduzir em linha reta.</value>
   </data>
 </root>

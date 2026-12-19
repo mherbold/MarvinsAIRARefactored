@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Gain vid max. vinkel</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Framförhållningstid</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Enpolig</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>TrophyBoxx-firmware uppdateras</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Styrvinkel-gain för detaljer</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Sänker väg- och däckdetaljer medan ratten är nära mitten, så att raksträckor känns lugnare, och återställer full styrka när du styr in i en kurva. Gain vid min. vinkel anger hur mycket detalj som finns kvar vid körning rakt fram.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Sänker väg- och däckdetaljer medan ratten är nära mitten, så att raksträckor känns lugnare, och återställer full styrka när du styr in i en kurva. Gain vid min. vinkel anger hur mycket detalj som finns kvar vid körning rakt fram.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Sänker väg- och däckdetaljer medan ratten är nära mitten, så att raksträckor känns lugnare, och återställer full styrka när du styr in i en kurva. Gain vid min. vinkel anger hur mycket detalj som finns kvar vid körning rakt fram.</value>
   </data>
 </root>

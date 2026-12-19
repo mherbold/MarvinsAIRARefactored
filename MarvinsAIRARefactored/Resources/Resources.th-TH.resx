@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>เกนที่มุมสูงสุด</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>เวลานำหน้า</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>หนึ่งโพล</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>เฟิร์มแวร์ของ TrophyBoxx ได้รับการอัพเดต</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>เกนตามมุมพวงมาลัยของรายละเอียด</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>ลดรายละเอียดถนนและยางลงขณะที่พวงมาลัยอยู่ใกล้ตำแหน่งกลาง ทำให้ทางตรงรู้สึกนิ่งขึ้น และคืนความแรงเต็มที่เมื่อคุณหักเลี้ยวเข้าโค้ง เกนที่มุมต่ำสุดกำหนดว่าจะเหลือรายละเอียดเท่าใดขณะขับทางตรง</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>ลดรายละเอียดถนนและยางลงขณะที่พวงมาลัยอยู่ใกล้ตำแหน่งกลาง ทำให้ทางตรงรู้สึกนิ่งขึ้น และคืนความแรงเต็มที่เมื่อคุณหักเลี้ยวเข้าโค้ง เกนที่มุมต่ำสุดกำหนดว่าจะเหลือรายละเอียดเท่าใดขณะขับทางตรง</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>ลดรายละเอียดถนนและยางลงขณะที่พวงมาลัยอยู่ใกล้ตำแหน่งกลาง ทำให้ทางตรงรู้สึกนิ่งขึ้น และคืนความแรงเต็มที่เมื่อคุณหักเลี้ยวเข้าโค้ง เกนที่มุมต่ำสุดกำหนดว่าจะเหลือรายละเอียดเท่าใดขณะขับทางตรง</value>
   </data>
 </root>

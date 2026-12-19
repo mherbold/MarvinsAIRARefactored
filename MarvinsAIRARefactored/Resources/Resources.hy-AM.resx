@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Ուժեղացում առավելագույն անկյան դեպքում</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Առաջանցման ժամանակ</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Մեկ բևեռ</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>TrophyBoxx-ի firmware-ը թարմացվում է</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Մանրամասների ղեկի անկյան ուժեղացում</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Նվազեցնում է ճանապարհի և անվադողի մանրամասները, երբ ղեկը կենտրոնին մոտ է, որպեսզի ուղիղ հատվածներն ավելի հանգիստ զգացվեն, և վերադարձնում է դրանք լրիվ ուժի, երբ ղեկը թեքում եք դեպի շրջադարձ։ «Ուժեղացում նվազագույն անկյան դեպքում» կարգավորումը սահմանում է, թե որքան մանրամասն է մնում ուղիղ վարելիս։</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Նվազեցնում է ճանապարհի և անվադողի մանրամասները, երբ ղեկը կենտրոնին մոտ է, որպեսզի ուղիղ հատվածներն ավելի հանգիստ զգացվեն, և վերադարձնում է դրանք լրիվ ուժի, երբ ղեկը թեքում եք դեպի շրջադարձ։ «Ուժեղացում նվազագույն անկյան դեպքում» կարգավորումը սահմանում է, թե որքան մանրամասն է մնում ուղիղ վարելիս։</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Նվազեցնում է ճանապարհի և անվադողի մանրամասները, երբ ղեկը կենտրոնին մոտ է, որպեսզի ուղիղ հատվածներն ավելի հանգիստ զգացվեն, և վերադարձնում է դրանք լրիվ ուժի, երբ ղեկը թեքում եք դեպի շրջադարձ։ «Ուժեղացում նվազագույն անկյան դեպքում» կարգավորումը սահմանում է, թե որքան մանրամասն է մնում ուղիղ վարելիս։</value>
   </data>
 </root>

@@ -2026,9 +2026,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>最大角度時ゲイン</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>先行時間</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>1 ポール</value>
   </data>
@@ -3102,5 +3099,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>TrophyBoxxのファームウェアを更新中です</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>ディテール舵角ゲイン</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>ステアリングがセンター付近にある間は路面とタイヤのディテールを弱めて直線を落ち着かせ、コーナーに向けて切り込むにつれて元の強さに戻します。最小角度時ゲインで直進時に残るディテール量を設定します。</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>ステアリングがセンター付近にある間は路面とタイヤのディテールを弱めて直線を落ち着かせ、コーナーに向けて切り込むにつれて元の強さに戻します。最小角度時ゲインで直進時に残るディテール量を設定します。</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>ステアリングがセンター付近にある間は路面とタイヤのディテールを弱めて直線を落ち着かせ、コーナーに向けて切り込むにつれて元の強さに戻します。最小角度時ゲインで直進時に残るディテール量を設定します。</value>
   </data>
 </root>

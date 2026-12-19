@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Guany a l&apos;angle màxim</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Temps d&apos;avançament</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Un pol</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>El firmware de TrophyBoxx s'està actualitzant</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Guany segons l'angle de direcció del detall</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Redueix el detall de pista i pneumàtics mentre el volant és a prop del centre, perquè les rectes se sentin més tranquil·les, i el torna a la intensitat completa quan gires cap a un revolt. «Guany a l'angle mínim» defineix quant detall queda quan vas recte.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Redueix el detall de pista i pneumàtics mentre el volant és a prop del centre, perquè les rectes se sentin més tranquil·les, i el torna a la intensitat completa quan gires cap a un revolt. «Guany a l'angle mínim» defineix quant detall queda quan vas recte.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Redueix el detall de pista i pneumàtics mentre el volant és a prop del centre, perquè les rectes se sentin més tranquil·les, i el torna a la intensitat completa quan gires cap a un revolt. «Guany a l'angle mínim» defineix quant detall queda quan vas recte.</value>
   </data>
 </root>

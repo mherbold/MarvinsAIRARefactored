@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Guadagno all&apos;angolo massimo</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Tempo di anticipo</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Un polo</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>TrophyBoxx sta venendo aggiornato</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Guadagno in base all'angolo di sterzo dettaglio</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Riduce il dettaglio strada e gomme quando il volante è vicino al centro, così i rettilinei risultano più calmi, e lo riporta a piena intensità quando sterzi in curva. «Guadagno all'angolo minimo» imposta quanto dettaglio resta quando si va dritto.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Riduce il dettaglio strada e gomme quando il volante è vicino al centro, così i rettilinei risultano più calmi, e lo riporta a piena intensità quando sterzi in curva. «Guadagno all'angolo minimo» imposta quanto dettaglio resta quando si va dritto.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Riduce il dettaglio strada e gomme quando il volante è vicino al centro, così i rettilinei risultano più calmi, e lo riporta a piena intensità quando sterzi in curva. «Guadagno all'angolo minimo» imposta quanto dettaglio resta quando si va dritto.</value>
   </data>
 </root>

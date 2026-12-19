@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Усилване при макс. ъгъл</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Време на изпреварване</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Един полюс</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>Фърмуерът на TrophyBoxx се актуализира</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Усилване според ъгъла на волана за детайлите</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Намалява детайлите от пътя и гумите, докато воланът е близо до центъра, така че правите се усещат по-спокойни, и ги връща до пълна сила, когато завиете в завоя. „Усилване при мин. ъгъл“ задава колко детайли остават при движение направо.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Намалява детайлите от пътя и гумите, докато воланът е близо до центъра, така че правите се усещат по-спокойни, и ги връща до пълна сила, когато завиете в завоя. „Усилване при мин. ъгъл“ задава колко детайли остават при движение направо.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Намалява детайлите от пътя и гумите, докато воланът е близо до центъра, така че правите се усещат по-спокойни, и ги връща до пълна сила, когато завиете в завоя. „Усилване при мин. ъгъл“ задава колко детайли остават при движение направо.</value>
   </data>
 </root>

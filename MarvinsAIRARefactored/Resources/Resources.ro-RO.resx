@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Amplificare la unghi maxim</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Timp de anticipare</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Un pol</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>Firmware-ul TrophyBoxx se actualizează</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Amplificare după unghiul de virare (detalii)</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduce detaliile de drum și pneuri cât timp volanul este aproape de centru, astfel încât liniile drepte să fie mai calme, și le readuce la intensitate maximă pe măsură ce virezi în curbă. Amplificare la unghi minim stabilește cât detaliu rămâne când mergi drept.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduce detaliile de drum și pneuri cât timp volanul este aproape de centru, astfel încât liniile drepte să fie mai calme, și le readuce la intensitate maximă pe măsură ce virezi în curbă. Amplificare la unghi minim stabilește cât detaliu rămâne când mergi drept.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduce detaliile de drum și pneuri cât timp volanul este aproape de centru, astfel încât liniile drepte să fie mai calme, și le readuce la intensitate maximă pe măsură ce virezi în curbă. Amplificare la unghi minim stabilește cât detaliu rămâne când mergi drept.</value>
   </data>
 </root>

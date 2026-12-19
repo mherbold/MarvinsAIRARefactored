@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Zosilnenie pri max. uhle</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Čas predstihu</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Jednopólový</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>Firmvér TrophyBoxx sa aktualizuje</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Zosilnenie detailov podľa uhla natočenia</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Stlmí detaily vozovky a pneumatík, keď je volant blízko stredu, aby boli rovinky pokojnejšie, a vráti ich na plnú silu, keď zatáčate do zákruty. Zosilnenie pri min. uhle určuje, koľko detailov zostane pri jazde rovno.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Stlmí detaily vozovky a pneumatík, keď je volant blízko stredu, aby boli rovinky pokojnejšie, a vráti ich na plnú silu, keď zatáčate do zákruty. Zosilnenie pri min. uhle určuje, koľko detailov zostane pri jazde rovno.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Stlmí detaily vozovky a pneumatík, keď je volant blízko stredu, aby boli rovinky pokojnejšie, a vráti ich na plnú silu, keď zatáčate do zákruty. Zosilnenie pri min. uhle určuje, koľko detailov zostane pri jazde rovno.</value>
   </data>
 </root>

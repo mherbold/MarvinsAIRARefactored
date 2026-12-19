@@ -52,7 +52,7 @@
           <string>Strength</string>
         </PinnedSettings>
         <PinnedOrder>4</PinnedOrder>
-        <NodeX>2272</NodeX>
+        <NodeX>2496</NodeX>
         <NodeY>240</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -77,7 +77,7 @@
           <string>Strength</string>
         </PinnedSettings>
         <PinnedOrder>5</PinnedOrder>
-        <NodeX>2720</NodeX>
+        <NodeX>2944</NodeX>
         <NodeY>288</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -110,7 +110,7 @@
           <string>Strength</string>
         </PinnedSettings>
         <PinnedOrder>3</PinnedOrder>
-        <NodeX>1152</NodeX>
+        <NodeX>1376</NodeX>
         <NodeY>224</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -132,7 +132,7 @@
         </SettingValues>
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>1152</NodeX>
+        <NodeX>1376</NodeX>
         <NodeY>320</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -165,7 +165,7 @@
           <string>Strength</string>
         </PinnedSettings>
         <PinnedOrder>2</PinnedOrder>
-        <NodeX>1376</NodeX>
+        <NodeX>1600</NodeX>
         <NodeY>176</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -244,6 +244,64 @@
         <NodeY>128</NodeY>
       </FFBModuleData>
       <FFBModuleData>
+        <ModuleId>9a1fa6f2e4e94557b72df62c9aeac1d4</ModuleId>
+        <ModuleType>SteeringAngleGain</ModuleType>
+        <Name>Detail steering angle gain</Name>
+        <Description>Turns the road and tire detail down while the wheel is near center, so straights feel calmer, and brings it back to full strength as you steer into a corner.  Gain at min angle sets how much detail is left when driving straight.</Description>
+        <InputAModuleId>7e0e94b3d49c465fadbd23b541afdb2c</InputAModuleId>
+        <InputBModuleId>Source360</InputBModuleId>
+        <SettingValues>
+          <item>
+            <key>
+              <string>Enabled</string>
+            </key>
+            <value>
+              <float>1</float>
+            </value>
+          </item>
+          <item>
+            <key>
+              <string>GainAtMaxAngle</string>
+            </key>
+            <value>
+              <float>1</float>
+            </value>
+          </item>
+          <item>
+            <key>
+              <string>GainAtMinAngle</string>
+            </key>
+            <value>
+              <float>0.25</float>
+            </value>
+          </item>
+          <item>
+            <key>
+              <string>MaxAngle</string>
+            </key>
+            <value>
+              <float>20</float>
+            </value>
+          </item>
+          <item>
+            <key>
+              <string>MinAngle</string>
+            </key>
+            <value>
+              <float>5</float>
+            </value>
+          </item>
+        </SettingValues>
+        <PinnedSettings>
+          <string>GainAtMinAngle</string>
+          <string>MinAngle</string>
+          <string>MaxAngle</string>
+        </PinnedSettings>
+        <PinnedOrder>0</PinnedOrder>
+        <NodeX>704</NodeX>
+        <NodeY>128</NodeY>
+      </FFBModuleData>
+      <FFBModuleData>
         <ModuleId>d750489e157c482c8a9d41e6a8f06023</ModuleId>
         <ModuleType>ABSwitch</ModuleType>
         <Name>Damping or friction</Name>
@@ -262,7 +320,7 @@
         </SettingValues>
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>1376</NodeX>
+        <NodeX>1600</NodeX>
         <NodeY>272</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -275,7 +333,7 @@
         <SettingValues />
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>1600</NodeX>
+        <NodeX>1824</NodeX>
         <NodeY>224</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -288,7 +346,7 @@
         <SettingValues />
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>1824</NodeX>
+        <NodeX>2048</NodeX>
         <NodeY>224</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -326,7 +384,7 @@
         </SettingValues>
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>2048</NodeX>
+        <NodeX>2272</NodeX>
         <NodeY>224</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -334,7 +392,7 @@
         <ModuleType>CurbProtection</ModuleType>
         <Name>Detail curb protection</Name>
         <Description>Briefly mutes the road and tire detail when a curb hits the suspension, then ramps back smoothly - so curbs stop buzzing through the wheel while you keep its weight.  Shock velocity sets how hard a hit has to be, and Force reduction sets how much of the detail is removed.</Description>
-        <InputAModuleId>7e0e94b3d49c465fadbd23b541afdb2c</InputAModuleId>
+        <InputAModuleId>9a1fa6f2e4e94557b72df62c9aeac1d4</InputAModuleId>
         <InputBModuleId>Source360</InputBModuleId>
         <SettingValues>
           <item>
@@ -368,7 +426,7 @@
           <string>ForceReduction</string>
         </PinnedSettings>
         <PinnedOrder>8</PinnedOrder>
-        <NodeX>704</NodeX>
+        <NodeX>928</NodeX>
         <NodeY>128</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -470,7 +528,7 @@
           <string>ForceReduction</string>
         </PinnedSettings>
         <PinnedOrder>7</PinnedOrder>
-        <NodeX>704</NodeX>
+        <NodeX>928</NodeX>
         <NodeY>32</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -492,7 +550,7 @@
         </SettingValues>
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>928</NodeX>
+        <NodeX>1152</NodeX>
         <NodeY>80</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -517,7 +575,7 @@
           <string>ForceReduction</string>
         </PinnedSettings>
         <PinnedOrder>6</PinnedOrder>
-        <NodeX>1152</NodeX>
+        <NodeX>1376</NodeX>
         <NodeY>80</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -551,7 +609,7 @@
           <string>Strength</string>
         </PinnedSettings>
         <PinnedOrder>9</PinnedOrder>
-        <NodeX>1376</NodeX>
+        <NodeX>1600</NodeX>
         <NodeY>80</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -585,7 +643,7 @@
           <string>Strength</string>
         </PinnedSettings>
         <PinnedOrder>11</PinnedOrder>
-        <NodeX>1600</NodeX>
+        <NodeX>1824</NodeX>
         <NodeY>80</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -619,7 +677,7 @@
           <string>Strength</string>
         </PinnedSettings>
         <PinnedOrder>13</PinnedOrder>
-        <NodeX>1824</NodeX>
+        <NodeX>2048</NodeX>
         <NodeY>80</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -649,7 +707,7 @@
         </SettingValues>
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>2048</NodeX>
+        <NodeX>2272</NodeX>
         <NodeY>80</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -662,7 +720,7 @@
         <SettingValues />
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>2272</NodeX>
+        <NodeX>2496</NodeX>
         <NodeY>144</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -688,7 +746,7 @@
           <string>Threshold</string>
         </PinnedSettings>
         <PinnedOrder>21</PinnedOrder>
-        <NodeX>2496</NodeX>
+        <NodeX>2720</NodeX>
         <NodeY>144</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -701,7 +759,7 @@
         <SettingValues />
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>2720</NodeX>
+        <NodeX>2944</NodeX>
         <NodeY>192</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -714,7 +772,7 @@
         <SettingValues />
         <PinnedSettings />
         <PinnedOrder>0</PinnedOrder>
-        <NodeX>2944</NodeX>
+        <NodeX>3168</NodeX>
         <NodeY>240</NodeY>
       </FFBModuleData>
       <FFBModuleData>
@@ -1012,7 +1070,7 @@
           <string>SoftLimiter</string>
         </PinnedSettings>
         <PinnedOrder>1</PinnedOrder>
-        <NodeX>3168</NodeX>
+        <NodeX>3392</NodeX>
         <NodeY>240</NodeY>
       </FFBModuleData>
     </Modules>

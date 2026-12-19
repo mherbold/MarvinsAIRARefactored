@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>최대 각도 게인</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>선행 시간</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>1폴</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>TrophyBoxx 펌웨어를 업데이트하는 중입니다</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>디테일 조향각 게인</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>휠이 중앙 근처에 있을 때 노면 및 타이어 디테일을 줄여 직선 구간을 더 차분하게 만들고, 코너로 조향할수록 원래 강도로 되돌립니다. 최소 각도 게인은 직진 시 남는 디테일의 양을 설정합니다.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>휠이 중앙 근처에 있을 때 노면 및 타이어 디테일을 줄여 직선 구간을 더 차분하게 만들고, 코너로 조향할수록 원래 강도로 되돌립니다. 최소 각도 게인은 직진 시 남는 디테일의 양을 설정합니다.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>휠이 중앙 근처에 있을 때 노면 및 타이어 디테일을 줄여 직선 구간을 더 차분하게 만들고, 코너로 조향할수록 원래 강도로 되돌립니다. 최소 각도 게인은 직진 시 남는 디테일의 양을 설정합니다.</value>
   </data>
 </root>

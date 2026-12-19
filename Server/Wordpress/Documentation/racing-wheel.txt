@@ -306,7 +306,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Nodes whose module type alone would not tell you what they are for carry a name that does. The forces that only work while you are parked or crawling are <strong>Parked damping</strong>, <strong>Parked centering</strong> and <strong>Parked friction</strong>, chosen between by <strong>Damping or friction</strong> and faded away by <strong>Fade out when moving</strong>, while <strong>Fade in driving force</strong> brings the main signal in as you pull away. The low latency graphs split the signal into a <strong>Predicted body force</strong> and the <strong>Road and tire detail</strong>, scaled by <strong>Detail gain</strong>, each with its own curb protection, before <strong>Combine body and detail</strong> puts them back together. The names are translated along with the rest of MAIRA.</p>
+<p>Nodes whose module type alone would not tell you what they are for carry a name that does. The forces that only work while you are parked or crawling are <strong>Parked damping</strong>, <strong>Parked centering</strong> and <strong>Parked friction</strong>, chosen between by <strong>Damping or friction</strong> and faded away by <strong>Fade out when moving</strong>, while <strong>Fade in driving force</strong> brings the main signal in as you pull away. The low latency graphs split the signal into a <strong>Predicted body force</strong> and the <strong>Road and tire detail</strong>, scaled by <strong>Detail gain</strong>, each with its own curb protection, before <strong>Combine body and detail</strong> puts them back together. On the detail side of these graphs and of the hybrid graph, <strong>Detail steering angle gain</strong> turns the detail down while the wheel is near center, so straights feel calmer and corners keep their full detail. The names are translated along with the rest of MAIRA.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list -->
@@ -738,10 +738,6 @@
 <!-- wp:list -->
 <ul class="wp-block-list"><!-- wp:list-item -->
 <li><strong>Strength</strong> — 0% to 100%, OFF at 0%. Default: 100% (the built-in graphs ship it at 5%)</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li><strong>Lead time</strong> — 0 to 100 ms, OFF at 0. The steering telemetry arrives a few frames late, and a damper that lags the wheel can push it into an oscillation instead of calming it. Lead time looks ahead by this much to cancel the delay. Default: 50 ms</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -1102,7 +1098,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>Scales the signal with how far the wheel is turned, in either direction. The typical use is road texture: put it on the detail path (right after <strong>Detail gain</strong> in a clone of a low latency graph) with a gain below 1.00x at the minimum angle, and the buzz on straights calms down while corners keep their full detail.</p>
+<p>Scales the signal with how far the wheel is turned, in either direction. The typical use is road texture: on the detail path with a gain below 1.00x at the minimum angle, the buzz on straights calms down while corners keep their full detail. The low latency graphs and the hybrid graph already have one there, named <strong>Detail steering angle gain</strong>, with <strong>Gain at min angle</strong> set to 0.25x and <strong>Maximum angle</strong> set to 20°.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list -->

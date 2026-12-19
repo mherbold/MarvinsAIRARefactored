@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>最大角度增益</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>超前时间</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>一阶</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>TrophyBoxx固件已更新</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>细节转向角增益</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>方向盘接近中位时减弱路面与轮胎细节，让直道更平稳，转入弯道时再恢复到完整强度。最小角度增益设置直线行驶时保留多少细节。</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>方向盘接近中位时减弱路面与轮胎细节，让直道更平稳，转入弯道时再恢复到完整强度。最小角度增益设置直线行驶时保留多少细节。</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>方向盘接近中位时减弱路面与轮胎细节，让直道更平稳，转入弯道时再恢复到完整强度。最小角度增益设置直线行驶时保留多少细节。</value>
   </data>
 </root>

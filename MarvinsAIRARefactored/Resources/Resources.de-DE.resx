@@ -2026,9 +2026,6 @@ Hier ist der Link zum Spenden:</value>
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Gain bei max. Winkel</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Vorhaltezeit</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Einpolig</value>
   </data>
@@ -3102,5 +3099,17 @@ Hier ist der Link zum Spenden:</value>
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>Die TrophyBoxx Firmware wird aktualisiert</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Lenkwinkel-Gain Details</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduziert die Straßen- und Reifendetails, solange das Lenkrad nahe der Mitte steht, damit sich Geraden ruhiger anfühlen, und bringt sie beim Einlenken in eine Kurve wieder auf volle Stärke. „Gain bei min. Winkel“ legt fest, wie viel Detail bei Geradeausfahrt übrig bleibt.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduziert die Straßen- und Reifendetails, solange das Lenkrad nahe der Mitte steht, damit sich Geraden ruhiger anfühlen, und bringt sie beim Einlenken in eine Kurve wieder auf volle Stärke. „Gain bei min. Winkel“ legt fest, wie viel Detail bei Geradeausfahrt übrig bleibt.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Reduziert die Straßen- und Reifendetails, solange das Lenkrad nahe der Mitte steht, damit sich Geraden ruhiger anfühlen, und bringt sie beim Einlenken in eine Kurve wieder auf volle Stärke. „Gain bei min. Winkel“ legt fest, wie viel Detail bei Geradeausfahrt übrig bleibt.</value>
   </data>
 </root>

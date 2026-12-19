@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>الكسب عند الزاوية القصوى</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>زمن التقديم</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>قطب واحد</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>يتم تحديث البرنامج الثابت لـ TrophyBoxx</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>كسب زاوية التوجيه للتفاصيل</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>يخفض تفاصيل الطريق والإطارات عندما يكون المقود قريبًا من المركز، فتبدو المستقيمات أهدأ، ويعيدها إلى قوتها الكاملة عند التوجيه نحو المنعطف. يحدد «الكسب عند الزاوية الدنيا» مقدار التفاصيل المتبقية عند القيادة في خط مستقيم.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>يخفض تفاصيل الطريق والإطارات عندما يكون المقود قريبًا من المركز، فتبدو المستقيمات أهدأ، ويعيدها إلى قوتها الكاملة عند التوجيه نحو المنعطف. يحدد «الكسب عند الزاوية الدنيا» مقدار التفاصيل المتبقية عند القيادة في خط مستقيم.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>يخفض تفاصيل الطريق والإطارات عندما يكون المقود قريبًا من المركز، فتبدو المستقيمات أهدأ، ويعيدها إلى قوتها الكاملة عند التوجيه نحو المنعطف. يحدد «الكسب عند الزاوية الدنيا» مقدار التفاصيل المتبقية عند القيادة في خط مستقيم.</value>
   </data>
 </root>

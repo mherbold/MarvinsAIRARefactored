@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Pastiprinājums pie maks. leņķa</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Apsteidzes laiks</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Vienpolu</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>TrophyBoxx programmaparatūra tiek atjaunināta</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Detaļu stūres leņķa pastiprinājums</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Samazina ceļa un riepu detaļas, kamēr stūre ir tuvu centram, lai taisnes šķistu mierīgākas, un atjauno pilnu stiprumu, iegriežot stūri līkumā. Pastiprinājums pie min. leņķa nosaka, cik daudz detaļu paliek, braucot taisni.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Samazina ceļa un riepu detaļas, kamēr stūre ir tuvu centram, lai taisnes šķistu mierīgākas, un atjauno pilnu stiprumu, iegriežot stūri līkumā. Pastiprinājums pie min. leņķa nosaka, cik daudz detaļu paliek, braucot taisni.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Samazina ceļa un riepu detaļas, kamēr stūre ir tuvu centram, lai taisnes šķistu mierīgākas, un atjauno pilnu stiprumu, iegriežot stūri līkumā. Pastiprinājums pie min. leņķa nosaka, cik daudz detaļu paliek, braucot taisni.</value>
   </data>
 </root>

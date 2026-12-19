@@ -2057,9 +2057,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Gain at max angle</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Lead time</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>One pole</value>
   </data>
@@ -3103,5 +3100,17 @@
   </data>
   <data name="TrophyBoxx" xml:space="preserve">
     <value>TrophyBoxx</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Detail steering angle gain</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Turns the road and tire detail down while the wheel is near center, so straights feel calmer, and brings it back to full strength as you steer into a corner.  Gain at min angle sets how much detail is left when driving straight.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Turns the road and tire detail down while the wheel is near center, so straights feel calmer, and brings it back to full strength as you steer into a corner.  Gain at min angle sets how much detail is left when driving straight.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Turns the road and tire detail down while the wheel is near center, so straights feel calmer, and brings it back to full strength as you steer into a corner.  Gain at min angle sets how much detail is left when driving straight.</value>
   </data>
 </root>

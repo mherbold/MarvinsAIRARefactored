@@ -198,10 +198,7 @@ public static class FFBModuleRegistry
 
 			Descriptor( SourceWheelVelocityType, 0, () => new SourceWheelVelocityModule(), isSource: true, settings:
 			[
-				Knob( "Strength", 0f, 1f, 1f, 0.01f, F.WithOff( F.Percent() ) ),
-
-				// extrapolates the stale telemetry velocity forward so the damper doesn't lag the wheel (see the module)
-				Knob( "LeadTime", 0f, 100f, 50f, 5f, F.WithOff( F.Number( 0, "MillisecondsUnits" ) ) )
+				Knob( "Strength", 0f, 1f, 1f, 0.01f, F.WithOff( F.Percent() ) )
 			] ),
 
 			Descriptor( SourceFrictionType, 0, () => new SourceFrictionModule(), isSource: true, settings:

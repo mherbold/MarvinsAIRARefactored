@@ -2023,9 +2023,6 @@
   <data name="FFBSettingGainAtMaxAngle" xml:space="preserve">
     <value>Maksimum açıda kazanç</value>
   </data>
-  <data name="FFBSettingLeadTime" xml:space="preserve">
-    <value>Öngörü süresi</value>
-  </data>
   <data name="OnePole" xml:space="preserve">
     <value>Tek kutuplu</value>
   </data>
@@ -3099,5 +3096,17 @@
   </data>
   <data name="TrophyBoxxIsUpdating" xml:space="preserve">
     <value>TrophyBoxx ürün yazılımı güncelleniyor</value>
+  </data>
+  <data name="FFBNodeNameDetailsteeringanglegain" xml:space="preserve">
+    <value>Detay direksiyon açısı kazancı</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency360Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Direksiyon merkeze yakınken yol ve lastik detayını azaltarak düzlüklerin daha sakin hissettirmesini sağlar ve virajlara döndükçe tam güce geri getirir. Minimum açıda kazanç, düz giderken ne kadar detay kalacağını belirler.</value>
+  </data>
+  <data name="FFBNodeDescriptionLowlatency60Hzdetailboosterlimiter9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Direksiyon merkeze yakınken yol ve lastik detayını azaltarak düzlüklerin daha sakin hissettirmesini sağlar ve virajlara döndükçe tam güce geri getirir. Minimum açıda kazanç, düz giderken ne kadar detay kalacağını belirler.</value>
+  </data>
+  <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
+    <value>Direksiyon merkeze yakınken yol ve lastik detayını azaltarak düzlüklerin daha sakin hissettirmesini sağlar ve virajlara döndükçe tam güce geri getirir. Minimum açıda kazanç, düz giderken ne kadar detay kalacağını belirler.</value>
   </data>
 </root>
