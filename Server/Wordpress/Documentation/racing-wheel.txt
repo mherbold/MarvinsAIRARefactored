@@ -297,30 +297,6 @@
 <p class="default">Default: Low latency 360 Hz detail booster &amp; limiter</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph {"className":"setting"} -->
-<p class="setting">Include in graph cycler</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Adds the selected graph to the set that the <strong>Next graph</strong> button steps through. Pick each graph you want to switch between and turn this on for it. The choice belongs to the graph, so it is the same for every car, and it is not part of an exported graph file.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"default"} -->
-<p class="default">Default: OFF</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"setting"} -->
-<p class="setting">Next graph</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Switches to the next graph that is included in the cycler, in the order the <strong>Graph</strong> list shows them, and starts over at the end. Right-click the button to map it to a button on your wheel, so you can change graphs while driving. The force blends from the old graph to the new one over a quarter of a second. If no other graph is included, the button does nothing.</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph -->
-<p>Cycling is the same as picking the graph from the list yourself: the new graph is saved for the current context (per car by default) and loads the values you tuned for it there.</p>
-<!-- /wp:paragraph -->
-
 <!-- wp:paragraph {"className":"section"} -->
 <p class="section" id="built-in-graphs">The built-in graphs</p>
 <!-- /wp:paragraph -->
@@ -455,6 +431,30 @@
 
 <!-- wp:paragraph -->
 <p>Only shown while a built-in graph is selected. Puts that graph back to the values it shipped with, throwing away your changes to it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"setting"} -->
+<p class="setting">Next graph (&gt;&gt;)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Switches to the next graph that is included in the cycler, in the order the <strong>Graph</strong> list shows them, and starts over at the end. Right-click the button to map it to a button on your wheel, so you can change graphs while driving. The force blends from the old graph to the new one over a quarter of a second. If no other graph is included, the button does nothing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Cycling is the same as picking the graph from the list yourself: the new graph is saved for the current context (per car by default) and loads the values you tuned for it there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"setting"} -->
+<p class="setting">Include in graph cycler</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Adds the selected graph to the set that the <strong>Next graph</strong> button steps through. Pick each graph you want to switch between and turn this on for it. The choice belongs to the graph, so it is the same for every car, and it is not part of an exported graph file.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"default"} -->
+<p class="default">Default: OFF</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"setting"} -->

@@ -2602,6 +2602,8 @@ public partial class Settings : INotifyPropertyChanged
 	// One scope for the whole FFB graph feature: which graph is selected AND its per-module values.
 	public ContextSwitches RacingWheelSelectedFFBGraphNameContextSwitches { get; set; } = new( true, false, false, false );
 
+	public ButtonMappings RacingWheelNextFFBGraphButtonMappings { get; set; } = new();
+
 	// The graphs the "next graph" button steps through, by GraphId (global - not per-context). Kept here instead of
 	// on the graph models so the choice survives built-in graph updates and renames, and never rides an export. The
 	// list is replaced, never mutated, so a settings save on another thread cannot trip over a change.
@@ -2625,8 +2627,6 @@ public partial class Settings : INotifyPropertyChanged
 			}
 		}
 	}
-
-	public ButtonMappings RacingWheelNextFFBGraphButtonMappings { get; set; } = new();
 
 	// Snap-to-grid toggle on the node editor (global — not per-context).
 	private bool _racingWheelFFBGraphSnapToGrid = false;

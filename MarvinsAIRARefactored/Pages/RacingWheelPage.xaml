@@ -557,6 +557,7 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
 
                     <controls:MairaComboBox x:Name="Graph_MairaComboBox"
@@ -610,32 +611,22 @@
                                           Click="ResetGraph_MairaButton_Click"
                                           VerticalAlignment="Bottom" />
 
-                </Grid>
-
-                <!-- Graph cycler — include the selected graph, and step to the next included graph -->
-                <Grid Margin="0,0,0,20">
-
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-
-                    <controls:MairaSwitch Grid.Column="0"
-                                          VerticalAlignment="Center"
-                                          IsOn="{Binding Settings.RacingWheelSelectedFFBGraphIncludedInCycler, Mode=TwoWay}"
-                                          Label="{Binding Localization[IncludeInGraphCycler]}" />
-
-                    <controls:MairaMappableButton Grid.Column="1"
-                                                  Label="{Binding Localization[NextGraph]}"
-                                                  LabelOnRight="True"
+                    <!-- Steps to the next graph in the cycler. Last in the row, so it stays put while cycling: the
+                         reset, rename and delete buttons come and go with the graph type -->
+                    <controls:MairaMappableButton Grid.Column="7"
                                                   Icon="/MarvinsAIRARefactored;component/Artwork/Buttons/next.png"
                                                   IsSmall="True"
                                                   Margin="10,0,0,0"
-                                                  VerticalAlignment="Center"
+                                                  VerticalAlignment="Bottom"
                                                   ButtonMappings="{Binding Settings.RacingWheelNextFFBGraphButtonMappings}"
                                                   Click="NextGraph_MairaMappableButton_Click" />
 
                 </Grid>
+
+                <!-- Whether the next graph button stops at the selected graph -->
+                <controls:MairaSwitch Margin="0,0,0,20"
+                                      IsOn="{Binding Settings.RacingWheelSelectedFFBGraphIncludedInCycler, Mode=TwoWay}"
+                                      Label="{Binding Localization[IncludeInGraphCycler]}" />
 
                 <!-- Graph description — read-only wrapped text for every graph (custom and built-in render
                      identically). Custom graphs are edited via the pencil button, which opens the multi-line
