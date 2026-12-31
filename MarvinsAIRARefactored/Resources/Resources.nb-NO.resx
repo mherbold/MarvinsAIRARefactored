@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Demper vei- og dekkdetaljer når rattet er nær midten, slik at rettstrekningene føles roligere, og gir full styrke tilbake når du styrer inn i en sving. Gain ved min. vinkel angir hvor mye detalj som er igjen når du kjører rett frem.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Ta med i veksling mellom grafer</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Neste graf</value>
+  </data>
 </root>

@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Vaimentaa tien ja renkaiden yksityiskohtia, kun ratti on lähellä keskiasentoa, jotta suorat tuntuvat rauhallisemmilta, ja palauttaa ne täyteen voimakkuuteen, kun käännät mutkaan. ”Vahvistus minimikulmassa” määrää, kuinka paljon yksityiskohtia jää suoraan ajettaessa.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Sisällytä kaavioiden vaihtoon</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Seuraava kaavio</value>
+  </data>
 </root>

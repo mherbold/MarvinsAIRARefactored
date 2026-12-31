@@ -3112,4 +3112,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>ステアリングがセンター付近にある間は路面とタイヤのディテールを弱めて直線を落ち着かせ、コーナーに向けて切り込むにつれて元の強さに戻します。最小角度時ゲインで直進時に残るディテール量を設定します。</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>グラフの切り替え対象に含める</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>次のグラフ</value>
+  </data>
 </root>

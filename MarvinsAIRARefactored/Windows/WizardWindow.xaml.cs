@@ -52,9 +52,34 @@ public partial class WizardWindow : Window
 			return;
 		}
 
+		var guess = GetKnownWheelForce( deviceName );
+
+		// the Alpha EVO models share a generic DirectInput name, so ask the wheelbase itself which one it is
+
+		if ( deviceName.Contains( "SIMAGIC ALPHA EVO", StringComparison.OrdinalIgnoreCase ) && app.DirectInput.TryGetUsbIds( settings.RacingWheelSteeringDeviceGuid, out var vendorId, out var productId ) )
+		{
+			var productName = Classes.HidDeviceHelper.GetProductName( vendorId, productId );
+
+			app.Logger.WriteLine( $"[WizardWindow] Simagic wheelbase product name: {productName ?? "(not available)"}" );
+
+			if ( productName != null )
+			{
+				guess = GetKnownWheelForce( productName ) ?? guess;
+			}
+		}
+
+		if ( guess.HasValue )
+		{
+			settings.RacingWheelWheelForce = guess.Value;
+		}
+	}
+
+	// The rated torque (Nm) of a known wheelbase, or null when the device name is not recognized.
+	private static float? GetKnownWheelForce( string deviceName )
+	{
 		var name = deviceName.ToUpperInvariant();
 
-		float? guess = name switch
+		return name switch
 		{
 			// Fanatec
 			var n when n.Contains( "PODIUM DD1" ) => 20f,
@@ -79,7 +104,8 @@ public partial class WizardWindow : Window
 
 			// Simagic (most specific first)
 			var n when n.Contains( "SIMAGIC ALPHA EVO ULTRA" ) => 28f,
-			var n when n.Contains( "SIMAGIC ALPHA EVO PRO" ) => 18f,
+			var n when n.Contains( "SIMAGIC ALPHA EVO MAX" ) => 21f,
+			var n when n.Contains( "SIMAGIC ALPHA EVO PRO" ) => 18f,	// 21 Nm with the optional SimPro Manager upgrade, which we cannot detect
 			var n when n.Contains( "SIMAGIC ALPHA EVO SPORT" ) => 9f,
 			var n when n.Contains( "SIMAGIC ALPHA EVO" ) => 12f,
 			var n when n.Contains( "SIMAGIC ALPHA ULTIMATE" ) => 23f,
@@ -119,11 +145,6 @@ public partial class WizardWindow : Window
 
 			_ => null
 		};
-
-		if ( guess.HasValue )
-		{
-			settings.RacingWheelWheelForce = guess.Value;
-		}
 	}
 
 	public void UpdateSteeringDeviceOptions()

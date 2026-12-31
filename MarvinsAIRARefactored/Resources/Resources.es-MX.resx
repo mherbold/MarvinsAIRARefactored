@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Reduce el detalle de pista y llantas mientras el volante está cerca del centro, para que las rectas se sientan más tranquilas, y lo regresa a toda su intensidad al girar hacia una curva. “Ganancia en ángulo mínimo” define cuánto detalle queda al manejar en línea recta.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Incluir en la rotación de gráficos</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Gráfico siguiente</value>
+  </data>
 </root>

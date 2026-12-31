@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>يخفض تفاصيل الطريق والإطارات عندما يكون المقود قريبًا من المركز، فتبدو المستقيمات أهدأ، ويعيدها إلى قوتها الكاملة عند التوجيه نحو المنعطف. يحدد «الكسب عند الزاوية الدنيا» مقدار التفاصيل المتبقية عند القيادة في خط مستقيم.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>تضمين في التبديل بين الرسوم البيانية</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>الرسم البياني التالي</value>
+  </data>
 </root>

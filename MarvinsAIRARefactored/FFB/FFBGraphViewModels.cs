@@ -6,6 +6,7 @@ using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
 
+using MarvinsAIRARefactored.Classes;
 using MarvinsAIRARefactored.Components;
 
 namespace MarvinsAIRARefactored.FFB;
@@ -1180,6 +1181,18 @@ public sealed class FFBGraphViewModel : INotifyPropertyChanged
 	public static string GraphDisplayName( string graphName, bool isBuiltIn )
 	{
 		return isBuiltIn ? FFBDisplayNames.Localize( NameLocalizationKey( graphName ), graphName ) : graphName;
+	}
+
+	/// <summary>Every graph name in the order the graph selector lists them: built-ins by their localized display
+	/// name (sorted by what the user actually reads), then custom graphs. Shared with the graph cycler so it steps
+	/// through the graphs in the order they are shown.</summary>
+	public static List<string> SortedGraphNames( SerializableDictionary<string, FFBGraph> graphs )
+	{
+		var builtInNames = graphs.Where( pair => pair.Value.IsBuiltIn ).Select( pair => pair.Key ).OrderBy( name => GraphDisplayName( name, isBuiltIn: true ), StringComparer.CurrentCultureIgnoreCase );
+
+		var customNames = graphs.Where( pair => !pair.Value.IsBuiltIn ).Select( pair => pair.Key ).OrderBy( name => name, StringComparer.OrdinalIgnoreCase );
+
+		return [ .. builtInNames, .. customNames ];
 	}
 
 	/// <summary>"Low latency 360 Hz detail booster & limiter" + "SourceLFE" ->

@@ -483,7 +483,9 @@ public static class MappableActionCatalog
 
 			app.RacingWheel.AutoSetMaxForce = true;
 
-			if ( settings.RacingWheelInputMappedSettingUpdateEnabled )
+			// nothing gets set until enough cornering has been measured, so do not announce it either
+
+			if ( app.RacingWheel.AutoMaxForceIsReady && settings.RacingWheelInputMappedSettingUpdateEnabled )
 			{
 				var autoTorqueString = $"{app.RacingWheel.GetCurrentAutoTorque():F1}{Loc[ "TorqueUnits" ]}";
 
@@ -501,6 +503,28 @@ public static class MappableActionCatalog
 			{
 				RacingWheel.SendChatMessage( "OverallStrength", "Clear" );
 			}
+		} );
+
+		Trigger( list, "RacingWheelNextFFBGraphButtonMappings", "RacingWheel", "FFBGraph", "NextGraph", app =>
+		{
+			// inputs are polled on the telemetry thread while driving, but switching graphs is UI-thread work
+
+			app.Dispatcher.InvokeAsync( () =>
+			{
+				// an open dialog may be editing the selected graph, so do not switch graphs behind it
+
+				if ( System.Windows.Interop.ComponentDispatcher.IsThreadModal )
+				{
+					return;
+				}
+
+				var settings = S;
+
+				if ( settings.SelectNextFFBGraph() && settings.RacingWheelInputMappedSettingUpdateEnabled && settings.RacingWheelFFBGraphs.TryGetValue( settings.RacingWheelSelectedFFBGraphName, out var graph ) )
+				{
+					RacingWheel.SendChatMessage( null, "FFBGraph", FFB.FFBGraphViewModel.GraphDisplayName( graph.Name, graph.IsBuiltIn ) );
+				}
+			} );
 		} );
 
 		Trigger( list, "RacingWheelStartRecordingMappings", "RacingWheel", "Preview", "Record", app =>

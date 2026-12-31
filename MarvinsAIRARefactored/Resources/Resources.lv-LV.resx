@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Samazina ceļa un riepu detaļas, kamēr stūre ir tuvu centram, lai taisnes šķistu mierīgākas, un atjauno pilnu stiprumu, iegriežot stūri līkumā. Pastiprinājums pie min. leņķa nosaka, cik daudz detaļu paliek, braucot taisni.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Iekļaut grafiku pārslēgšanā</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Nākamais grafiks</value>
+  </data>
 </root>

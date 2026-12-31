@@ -653,6 +653,46 @@ public partial class Settings : INotifyPropertyChanged
 		App.Instance!.SettingsFile.QueueForSerialization = true;
 	}
 
+	// Selects the next graph that is included in the cycler, in the order the graph selector lists them, wrapping
+	// around at the end. Returns false (and changes nothing) when there is no other included graph. UI thread only.
+	public bool SelectNextFFBGraph()
+	{
+		var graphNames = FFB.FFBGraphViewModel.SortedGraphNames( RacingWheelFFBGraphs );
+
+		var nextGraphName = NextCyclerGraphName( graphNames, RacingWheelSelectedFFBGraphName, graphName => RacingWheelFFBGraphCyclerGraphIds.Contains( RacingWheelFFBGraphs[ graphName ].GraphId ) );
+
+		if ( nextGraphName == null )
+		{
+			App.Instance!.Logger.WriteLine( "[Settings] Next FFB graph requested, but no other graph is included in the graph cycler" );
+
+			return false;
+		}
+
+		App.Instance!.Logger.WriteLine( $"[Settings] Cycling to FFB graph '{nextGraphName}'" );
+
+		SelectFFBGraph( nextGraphName );
+
+		return true;
+	}
+
+	// The current graph does not have to be included itself - the search simply starts at its place in the list.
+	private static string? NextCyclerGraphName( List<string> graphNames, string currentGraphName, Func<string, bool> isIncluded )
+	{
+		var currentIndex = graphNames.IndexOf( currentGraphName );
+
+		for ( var offset = 1; offset <= graphNames.Count; offset++ )
+		{
+			var graphName = graphNames[ ( currentIndex + offset ) % graphNames.Count ];
+
+			if ( ( graphName != currentGraphName ) && isIncluded( graphName ) )
+			{
+				return graphName;
+			}
+		}
+
+		return null;
+	}
+
 	public void CreateFFBGraph( string name, bool copyFromCurrent )
 	{
 		SyncFFBGraphModuleValues( true );
@@ -1135,6 +1175,8 @@ public partial class Settings : INotifyPropertyChanged
 		}
 
 		RacingWheelFFBGraphs.Remove( name );
+
+		RacingWheelFFBGraphCyclerGraphIds = [ .. RacingWheelFFBGraphCyclerGraphIds.Where( graphId => graphId != graph.GraphId ) ];
 
 		lock ( ContextSettingsLock )
 		{
@@ -2536,6 +2578,9 @@ public partial class Settings : INotifyPropertyChanged
 				_racingWheelSelectedFFBGraphName = value;
 
 				OnPropertyChanged();
+
+				// the include switch shows the state of the selected graph, so it follows the selection
+				PropertyChanged?.Invoke( this, new PropertyChangedEventArgs( nameof( RacingWheelSelectedFFBGraphIncludedInCycler ) ) );
 			}
 
 			// Swap the live engine to the newly selected graph. Skipped while settings are loading or while the
@@ -2556,6 +2601,32 @@ public partial class Settings : INotifyPropertyChanged
 
 	// One scope for the whole FFB graph feature: which graph is selected AND its per-module values.
 	public ContextSwitches RacingWheelSelectedFFBGraphNameContextSwitches { get; set; } = new( true, false, false, false );
+
+	// The graphs the "next graph" button steps through, by GraphId (global - not per-context). Kept here instead of
+	// on the graph models so the choice survives built-in graph updates and renames, and never rides an export. The
+	// list is replaced, never mutated, so a settings save on another thread cannot trip over a change.
+	public List<string> RacingWheelFFBGraphCyclerGraphIds { get; set; } = [];
+
+	// Whether the currently selected graph is in the cycler - a view of the list above for the include switch.
+	[XmlIgnore]
+	public bool RacingWheelSelectedFFBGraphIncludedInCycler
+	{
+		get => RacingWheelFFBGraphs.TryGetValue( RacingWheelSelectedFFBGraphName, out var graph ) && RacingWheelFFBGraphCyclerGraphIds.Contains( graph.GraphId );
+
+		set
+		{
+			if ( ( value != RacingWheelSelectedFFBGraphIncludedInCycler ) && RacingWheelFFBGraphs.TryGetValue( RacingWheelSelectedFFBGraphName, out var graph ) && !string.IsNullOrEmpty( graph.GraphId ) )
+			{
+				RacingWheelFFBGraphCyclerGraphIds = value ? [ .. RacingWheelFFBGraphCyclerGraphIds, graph.GraphId ] : [ .. RacingWheelFFBGraphCyclerGraphIds.Where( graphId => graphId != graph.GraphId ) ];
+
+				App.Instance!.SettingsFile.QueueForSerialization = true;
+
+				PropertyChanged?.Invoke( this, new PropertyChangedEventArgs( nameof( RacingWheelSelectedFFBGraphIncludedInCycler ) ) );
+			}
+		}
+	}
+
+	public ButtonMappings RacingWheelNextFFBGraphButtonMappings { get; set; } = new();
 
 	// Snap-to-grid toggle on the node editor (global — not per-context).
 	private bool _racingWheelFFBGraphSnapToGrid = false;

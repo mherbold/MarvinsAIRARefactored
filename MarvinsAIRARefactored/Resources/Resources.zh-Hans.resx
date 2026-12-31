@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>方向盘接近中位时减弱路面与轮胎细节，让直道更平稳，转入弯道时再恢复到完整强度。最小角度增益设置直线行驶时保留多少细节。</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>包含在图表循环切换中</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>下一个图表</value>
+  </data>
 </root>

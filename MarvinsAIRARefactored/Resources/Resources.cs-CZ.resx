@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Ztlumí detaily vozovky a pneumatik, když je volant blízko středu, takže rovinky působí klidněji, a při zatáčení do zatáčky je vrátí na plnou sílu. „Zesílení při min. úhlu“ určuje, kolik detailů zůstane při jízdě rovně.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Zahrnout do přepínání grafů</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Další graf</value>
+  </data>
 </root>

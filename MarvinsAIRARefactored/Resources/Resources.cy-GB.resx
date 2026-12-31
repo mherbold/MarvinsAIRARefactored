@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Yn troi manylion y ffordd a'r teiars i lawr tra bo'r olwyn yn agos at y canol, fel bod y sythion yn teimlo'n dawelach, ac yn eu dychwelyd i gryfder llawn wrth i chi lywio i mewn i gornel. Mae Gain ar ongl lleiafswm yn gosod faint o fanylion sy'n aros wrth yrru'n syth.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Cynnwys wrth gylchdroi graffiau</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Graff nesaf</value>
+  </data>
 </root>

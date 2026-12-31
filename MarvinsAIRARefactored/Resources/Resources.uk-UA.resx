@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Приглушує деталі дороги й шин, поки кермо біля центру, щоб на прямих було спокійніше, і повертає повну силу в міру входу в поворот. Підсилення при мін. куті визначає, скільки деталей залишається під час руху прямо.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Включити до перемикання графіків</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Наступний графік</value>
+  </data>
 </root>

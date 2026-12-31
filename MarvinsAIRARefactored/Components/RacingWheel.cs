@@ -71,16 +71,35 @@ public class RacingWheel
 	private const float FadeInTimeMS = 2000f;
 	private const float FadeOutTimeMS = 750f;
 
-	// a game bridge's sim connection drops for a few seconds whenever the game loads a session - the device is
-	// kept through that gap and the playout ramps the force to zero instead of holding the last sample. The
-	// playout counts as starved once no telemetry frame has arrived for BridgeGapStarvedMS.
-	private const float BridgeGapStarvedMS = 100f;
-	private const float BridgeGapFadeOutTimeMS = 250f;
-	private const float BridgeGapFadeInTimeMS = 500f;
+	// telemetry gap - whenever the telemetry frames stop, or keep repeating the same moment, the playout ramps the
+	// force to zero instead of holding the last sample. iRacing has no "paused" telemetry variable, so this is what
+	// stops a pause (or a frozen sim) from driving the wheel to its lock. A game bridge's sim connection also drops for
+	// a few seconds whenever the game loads a session; the device is kept through that gap. Either way it counts as a
+	// gap once nothing new has arrived for TelemetryGapStarvedMS.
+	private const float TelemetryGapStarvedMS = 100f;
+	private const float TelemetryGapFadeOutTimeMS = 250f;
+	private const float TelemetryGapFadeInTimeMS = 500f;
+
+	// the gap clock and fade advance by at most this much per playout tick, so one long tick (initializing the device
+	// blocks the playout thread, or the whole PC hitches) can neither look like a gap nor skip the ramp
+	private const float TelemetryGapMaximumDeltaMS = 2f * FFBTickContext.TickDeltaMilliseconds;
+
+	// swapping in a new engine (a different FFB graph was selected, or the same graph was rebuilt) blends from the last
+	// force of the old engine to the new one over this long. The new engine starts with empty filters, so the blend is a
+	// crossfade - it always stays between the two forces.
+	private const float GraphSwitchBlendTimeMS = 250f;
+
 	private const float TestSignalTimeMS = 2000f;
 
 	// was 0.01 at the old ~500 Hz tick rate — scaled ×(500/360) to keep the same peak-torque attack time at 360 Hz
 	private const float PeakTorqueLerpAlpha = 0.0139f;
+
+	// the auto max force can only be applied after this much cornering since the peak was last cleared (applying it
+	// clears the peak too). Before that the peak is far too low, and a low max force means very strong force feedback.
+	// Time alone is not enough - on a long straight the peak is still under 10% of the real one after 20 seconds
+	private const float AutoMaxForceCorneringTimeMS = 8000f;
+	private const float AutoMaxForceCorneringGForce = 0.3f;
+	private const float AutoMaxForceMinimumVelocity = 5f;   // m/s - a car parked on a banked track has lateral g too
 
 	// the playout clock nominally spans one 60 Hz frame (~16.7 ms); past this much extra we count an underrun
 	private const float PlayoutUnderrunToleranceMS = 4f;
@@ -134,6 +153,9 @@ public class RacingWheel
 	public int AlgorithmPreviewViewportWidth { get; set; } = 0;
 
 	public float AutoTorque { get => _autoTorque; }
+
+	// true once enough cornering has been measured for the auto max force to be trusted
+	public bool AutoMaxForceIsReady { get => _autoMaxForceCorneringTimerMS >= AutoMaxForceCorneringTimeMS; }
 	public float OutputTorque { get => _outputTorque; }
 	public bool IsFFBClipping { get => !_isSuspended && MathF.Abs( _outputTorque ) >= 0.99f; }
 	public bool CrashProtectionIsActive { get => _liveEngine.CrashProtectionActive; }
@@ -146,14 +168,29 @@ public class RacingWheel
 
 	private float _unsuspendTimerMS = 0f;
 	private float _fadeTimerMS = 0f;
-	private float _bridgeGapGain = 1f;
+	private float _telemetryGapGain = 1f;
+	private float _telemetryGapTimerMS = 0f;
+	private bool _telemetryGapLastTick = false;
 	private float _testSignalTimerMS = 0f;
 
 	private float _outputTorque = 0f;
 	private float _peakTorque = 0f;
 	private float _autoTorque = 0f;
+	private float _autoMaxForceCorneringTimerMS = 0f;
 
 	private float _lastUnfadedOutputTorque = 0f;
+
+	// frozen telemetry - set by the telemetry thread while the frames keep coming but repeat the same moment
+	private volatile bool _telemetryIsFrozen = false;
+	private float _frozenTelemetryTimerMS = 0f;
+	private double _lastFrameSessionTime = -1.0;
+	private readonly float[] _lastFrameTorque = new float[ Simulator.SamplesPerFrame360Hz ];
+
+	// graph switch blend - telemetry thread only (see GraphSwitchBlendTimeMS)
+	private FFBGraphEngine? _lastProcessedEngine = null;
+	private float _graphSwitchBlendTimerMS = 0f;
+	private float _graphSwitchBlendFromTorque = 0f;
+	private float _lastGraphOutputTorque = 0f;
 
 	// Rising-edge trackers for the protection chat/voice announcements (side effects stay out of the modules).
 	private bool _lastCrashProtectionActive = false;
@@ -457,6 +494,19 @@ public class RacingWheel
 			{
 				_usingSteeringWheelTorqueData = useSteeringWheelTorqueData;
 
+				// fade out from what the wheel is really playing - after a pause that is nothing, not the force from
+				// before the pause, and a fade in that is still running has only brought back part of the force
+
+				if ( !_usingSteeringWheelTorqueData )
+				{
+					if ( _fadeTimerMS > 0f )
+					{
+						_lastUnfadedOutputTorque *= 1f - ( _fadeTimerMS / FadeInTimeMS );
+					}
+
+					_lastUnfadedOutputTorque *= _telemetryGapGain;
+				}
+
 				if ( settings.RacingWheelFadeEnabled )
 				{
 					if ( _usingSteeringWheelTorqueData )
@@ -479,19 +529,65 @@ public class RacingWheel
 
 			if ( !_ffbActive )
 			{
+				// forget the last forces too, or they would play as a tug once force feedback is back
+
+				_lastProcessedEngine = null;
+				_graphSwitchBlendTimerMS = 0f;
+				_lastGraphOutputTorque = 0f;
+				_lastUnfadedOutputTorque = 0f;
+				_frozenTelemetryTimerMS = 0f;
+				_telemetryIsFrozen = false;
+
 				return;
 			}
+
+			// the engine was swapped since the last frame - start blending from the last force we played
+
+			if ( !ReferenceEquals( engine, _lastProcessedEngine ) )
+			{
+				if ( _lastProcessedEngine != null )
+				{
+					_graphSwitchBlendTimerMS = GraphSwitchBlendTimeMS;
+					_graphSwitchBlendFromTorque = _lastGraphOutputTorque;
+				}
+
+				_lastProcessedEngine = engine;
+			}
+
+			// a paused sim could also keep sending frames that repeat the same moment. Both the session clock and all
+			// of the torque samples have to stand still, so a live force is never mistaken for a frozen one (the game
+			// bridges have their own check, see GameBridge.TelemetryDataIsStale)
+
+			var frameTorque = app.Simulator.SteeringWheelTorque_ST.AsSpan( 0, Simulator.SamplesPerFrame360Hz );
+
+			var frameIsRepeated = _usingSteeringWheelTorqueData && !app.GameBridge.IsBridgeActive && IsRepeatedFrame( app.Simulator.SessionTime, _lastFrameSessionTime, frameTorque, _lastFrameTorque );
+
+			_frozenTelemetryTimerMS = frameIsRepeated ? _frozenTelemetryTimerMS + ( Simulator.SamplesPerFrame360Hz * FFBTickContext.TickDeltaMilliseconds ) : 0f;
+
+			_telemetryIsFrozen = _frozenTelemetryTimerMS > TelemetryGapStarvedMS;
+
+			_lastFrameSessionTime = app.Simulator.SessionTime;
+
+			frameTorque.CopyTo( _lastFrameTorque );
 
 			// check if we want to auto set max force
 
 			if ( AutoSetMaxForce )
 			{
 				AutoSetMaxForce = false;
-				ClearPeakTorque = true;
 
-				settings.RacingWheelMaxForce = _autoTorque;
+				if ( AutoMaxForceIsReady )
+				{
+					ClearPeakTorque = true;
 
-				app.Logger.WriteLine( $"[RacingWheel] Max force auto set to {_autoTorque}" );
+					settings.RacingWheelMaxForce = _autoTorque;
+
+					app.Logger.WriteLine( $"[RacingWheel] Max force auto set to {_autoTorque}" );
+				}
+				else
+				{
+					app.Logger.WriteLine( $"[RacingWheel] Max force not auto set - only {_autoMaxForceCorneringTimerMS / 1000f:F1} seconds of cornering measured so far" );
+				}
 			}
 
 			// check if we want to clear the peak torque
@@ -499,6 +595,7 @@ public class RacingWheel
 			if ( ClearPeakTorque )
 			{
 				_peakTorque = 0f;
+				_autoMaxForceCorneringTimerMS = 0f;
 
 				ClearPeakTorque = false;
 			}
@@ -513,6 +610,11 @@ public class RacingWheel
 			var maxForce = settings.RacingWheelMaxForce;
 
 			var trackPeakTorque = app.Simulator.IsOnTrack && ( app.Simulator.PlayerTrackSurface == IRSDKSharper.IRacingSdkEnum.TrkLoc.OnTrack ) && ( app.Simulator.PlayerTrackSurfaceMaterial >= IRSDKSharper.IRacingSdkEnum.TrkSurf.Asphalt1Material ) && ( app.Simulator.PlayerTrackSurfaceMaterial <= IRSDKSharper.IRacingSdkEnum.TrkSurf.RacingDirt2Material );
+
+			if ( trackPeakTorque && !frameIsRepeated && ( app.Simulator.Velocity >= AutoMaxForceMinimumVelocity ) && ( app.Simulator.LateralGForce >= AutoMaxForceCorneringGForce ) )
+			{
+				_autoMaxForceCorneringTimerMS += Simulator.SamplesPerFrame360Hz * FFBTickContext.TickDeltaMilliseconds;
+			}
 
 			// snapshot the frame-constant context inputs once — only the raw torque sample, the LFE magnitude,
 			// and the sample-0 protection pulses vary inside the burst loop
@@ -567,7 +669,21 @@ public class RacingWheel
 
 				var outputTorque = engine.MainOutput;
 
-				var vibrationTorque = engine.VibrationOutput + testSignalTorque;
+				var vibrationTorque = engine.VibrationOutput;
+
+				if ( _graphSwitchBlendTimerMS > 0f )
+				{
+					var blend = GetGraphSwitchBlend( _graphSwitchBlendTimerMS );
+
+					outputTorque = MathZ.Lerp( _graphSwitchBlendFromTorque, outputTorque, blend );
+					vibrationTorque *= blend;
+
+					_graphSwitchBlendTimerMS -= FFBTickContext.TickDeltaMilliseconds;
+				}
+
+				_lastGraphOutputTorque = outputTorque;
+
+				vibrationTorque += testSignalTorque;
 
 				// apply vibration effects and fade (vibration effects not played while fading out)
 
@@ -575,6 +691,8 @@ public class RacingWheel
 				{
 					if ( _usingSteeringWheelTorqueData )
 					{
+						_lastUnfadedOutputTorque = outputTorque;
+
 						outputTorque += vibrationTorque;
 
 						outputTorque *= 1f - ( _fadeTimerMS / FadeInTimeMS );
@@ -724,6 +842,24 @@ public class RacingWheel
 		}
 	}
 
+	/// <summary>Weight of the new graph during a graph switch - 0 right at the switch, 1 once the blend is over.</summary>
+	private static float GetGraphSwitchBlend( float blendTimerMS )
+	{
+		return 1f - ( blendTimerMS / GraphSwitchBlendTimeMS );
+	}
+
+	private static bool IsRepeatedFrame( double sessionTime, double lastSessionTime, ReadOnlySpan<float> torque, ReadOnlySpan<float> lastTorque )
+	{
+		return ( sessionTime == lastSessionTime ) && torque.SequenceEqual( lastTorque );
+	}
+
+	private static float AdvanceTelemetryGapGain( float gain, bool telemetryGap, float deltaMilliseconds )
+	{
+		return telemetryGap
+			? MathF.Max( 0f, gain - ( deltaMilliseconds / TelemetryGapFadeOutTimeMS ) )
+			: MathF.Min( 1f, gain + ( deltaMilliseconds / TelemetryGapFadeInTimeMS ) );
+	}
+
 	/// <summary>
 	/// The 360 Hz playout — called from the playout timer worker thread. Owns the force feedback device state
 	/// (suspend/resume/re-init), consumes the processed 360 Hz samples published by ProcessTelemetryFrame, and
@@ -825,6 +961,14 @@ public class RacingWheel
 
 			if ( !settings.RacingWheelEnableForceFeedback || _isSuspended || ( _unsuspendTimerMS > 0f ) || ( ( app.Simulator.SimMode != "full" ) && !bridgeGapHold ) )
 			{
+				// a Logitech wheel keeps playing the last torque it got on its Trueforce endpoint, so let go of it. Once is
+				// enough - streaming zeros would keep the wheel from taking force from anyone else
+
+				if ( _ffbActive )
+				{
+					app.LogitechWheel.SetOutputTorque( 0f );
+				}
+
 				if ( _currentRacingWheelGuid != null )
 				{
 					app.Logger.WriteLine( "[RacingWheel] Suspending racing wheel force feedback" );
@@ -850,6 +994,7 @@ public class RacingWheel
 
 				_playoutInputTorque60Hz = 0f;
 				_playoutElapsedMilliseconds = 0f;
+				_telemetryGapTimerMS = 0f;
 				_playoutUnderrunLatched = false;
 				_lastConsumedSeq = Volatile.Read( ref _stagedSeq );
 
@@ -865,6 +1010,10 @@ public class RacingWheel
 				if ( _currentRacingWheelGuid != null )
 				{
 					app.Logger.WriteLine( "[RacingWheel] Uninitializing racing wheel force feedback" );
+
+					// initializing blocks this thread for a while, so do not leave the last torque on a Logitech wheel
+
+					app.LogitechWheel.SetOutputTorque( 0f );
 
 					app.DirectInput.ShutdownForceFeedback();
 
@@ -903,6 +1052,10 @@ public class RacingWheel
 							_forceFeedbackRetryTimerMS = app.DirectInput.ForceFeedbackRetryDelayMilliseconds;
 						}
 
+						// ease the force in on a freshly initialized device
+
+						_telemetryGapGain = 0f;
+
 						_racingWheelPage.UpdateSteeringDeviceSection();
 					}
 				}
@@ -915,6 +1068,10 @@ public class RacingWheel
 			// update the playout clock
 
 			_playoutElapsedMilliseconds += deltaMilliseconds;
+
+			var telemetryGapDeltaMilliseconds = MathF.Min( deltaMilliseconds, TelemetryGapMaximumDeltaMS );
+
+			_telemetryGapTimerMS += telemetryGapDeltaMilliseconds;
 
 			// consume a newly published block of processed 360 Hz samples (seqlock — see the field comments); a
 			// torn copy is discarded and simply plays as up to 3 ms of held torque
@@ -954,6 +1111,7 @@ public class RacingWheel
 					_playoutInputTorque60Hz = inputTorque60Hz;
 
 					_playoutElapsedMilliseconds = 0f;
+					_telemetryGapTimerMS = 0f;
 					_playoutUnderrunLatched = false;
 
 					_lastConsumedSeq = stagedSeq;
@@ -989,27 +1147,26 @@ public class RacingWheel
 
 			outputTorque += app.Accessibility.GetCenteringHelpTorque( deltaMilliseconds );
 
-			// game bridge gap - while the bridge's connection is down, or no frame has arrived for a while, the
-			// window above just holds its newest sample (which may be a soft lock or centering force), so ramp the
-			// force to zero and back in again once frames flow. Without a bridge the gain is always 1 (iRacing
-			// behaviour is unchanged)
+			// telemetry gap - while nothing new has arrived for a while (iRacing is paused or frozen), or a game bridge's
+			// connection is down, the window above just holds its newest sample, so ramp the force to zero and back in
+			// again once frames flow
 
-			if ( app.GameBridge.IsBridgeActive )
+			var telemetryGap = bridgeGapHold || _telemetryIsFrozen || ( _telemetryGapTimerMS > TelemetryGapStarvedMS );
+
+			if ( telemetryGap != _telemetryGapLastTick )
 			{
-				if ( bridgeGapHold || ( _playoutElapsedMilliseconds > BridgeGapStarvedMS ) )
-				{
-					_bridgeGapGain = MathF.Max( 0f, _bridgeGapGain - ( deltaMilliseconds / BridgeGapFadeOutTimeMS ) );
-				}
-				else
-				{
-					_bridgeGapGain = MathF.Min( 1f, _bridgeGapGain + ( deltaMilliseconds / BridgeGapFadeInTimeMS ) );
-				}
+				_telemetryGapLastTick = telemetryGap;
 
-				outputTorque *= _bridgeGapGain;
+				app.Logger.WriteLine( telemetryGap ? "[RacingWheel] Telemetry stopped - fading the force out" : "[RacingWheel] Telemetry resumed - fading the force in" );
 			}
-			else
+
+			_telemetryGapGain = AdvanceTelemetryGapGain( _telemetryGapGain, telemetryGap, telemetryGapDeltaMilliseconds );
+
+			if ( _telemetryGapGain < 1f )
 			{
-				_bridgeGapGain = 1f;
+				// scale what the wheel can really play - a clipping force would otherwise stay at 100% for half the ramp
+
+				outputTorque = Math.Clamp( outputTorque, -1f, 1f ) * _telemetryGapGain;
 			}
 
 			// underrun tracking — count ticks where the playout clock ran meaningfully past the end of the frame
@@ -1276,6 +1433,8 @@ public class RacingWheel
 			// update auto force label
 
 			_racingWheelPage.AutoForce_TextBlock.Text = $"{_autoTorque:F1}{DataContext.DataContext.Instance.Localization[ "TorqueUnits" ]}";
+
+			_racingWheelPage.UpdateSetButton();
 
 			// update the FFB graph preview: replay the loaded recording through the preview engine (rebuilt from the
 			// currently selected graph). Each recorded sample is expanded back into a full tick context, so effects

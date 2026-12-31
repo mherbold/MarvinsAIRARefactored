@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Stlmí detaily vozovky a pneumatík, keď je volant blízko stredu, aby boli rovinky pokojnejšie, a vráti ich na plnú silu, keď zatáčate do zákruty. Zosilnenie pri min. uhle určuje, koľko detailov zostane pri jazde rovno.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Zahrnúť do prepínania grafov</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Ďalší graf</value>
+  </data>
 </root>

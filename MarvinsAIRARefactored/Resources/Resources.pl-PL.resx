@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Ścisza detale drogi i opon, gdy kierownica jest blisko środka, dzięki czemu proste są spokojniejsze, i przywraca pełną siłę, gdy skręcasz w zakręt. Wzmocnienie przy min. kącie określa, ile detali zostaje podczas jazdy na wprost.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Uwzględnij w przełączaniu wykresów</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Następny wykres</value>
+  </data>
 </root>

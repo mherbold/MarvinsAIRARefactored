@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Csökkenti az út- és gumirészleteket, amíg a kormány középhelyzet közelében van, így az egyenesek nyugodtabbnak érződnek, majd kanyarba fordításkor visszaállítja őket teljes erősségre. Az „Erősítés min. szögnél” azt adja meg, mennyi részlet marad egyenesen haladva.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Felvétel a grafikonváltásba</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Következő grafikon</value>
+  </data>
 </root>

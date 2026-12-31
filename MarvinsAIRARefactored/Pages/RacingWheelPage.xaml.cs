@@ -128,6 +128,14 @@ public partial class RacingWheelPage : UserControl
 		app.RacingWheel.ResetForceFeedback = true;
 	}
 
+	// The set button stays disabled until enough cornering has been measured for the auto max force to be trusted.
+	public void UpdateSetButton()
+	{
+		var app = App.Instance!;
+
+		Set_MairaMappableButton.Disabled = !app.DirectInput.ForceFeedbackInitialized || !app.RacingWheel.AutoMaxForceIsReady;
+	}
+
 	private void Set_MairaMappableButton_Click( object sender, RoutedEventArgs e )
 	{
 		var app = App.Instance!;
@@ -723,13 +731,14 @@ public partial class RacingWheelPage : UserControl
 		var items = new List<KeyValuePair<string, string>>();
 
 		// built-ins display their LOCALIZED name (the raw name stays the item value — it is the stable
-		// identifier the selection and settings store), sorted by what the user actually reads
-		var builtInItems = graphs.Where( pair => pair.Value.IsBuiltIn )
-			.Select( pair => new KeyValuePair<string, string>( pair.Key, FFBGraphViewModel.GraphDisplayName( pair.Key, isBuiltIn: true ) ) )
-			.OrderBy( pair => pair.Value, StringComparer.CurrentCultureIgnoreCase )
+		// identifier the selection and settings store)
+		var sortedNames = FFBGraphViewModel.SortedGraphNames( graphs );
+
+		var builtInItems = sortedNames.Where( name => graphs[ name ].IsBuiltIn )
+			.Select( name => new KeyValuePair<string, string>( name, FFBGraphViewModel.GraphDisplayName( name, isBuiltIn: true ) ) )
 			.ToList();
 
-		var customNames = graphs.Where( pair => !pair.Value.IsBuiltIn ).Select( pair => pair.Key ).OrderBy( name => name, StringComparer.OrdinalIgnoreCase ).ToList();
+		var customNames = sortedNames.Where( name => !graphs[ name ].IsBuiltIn ).ToList();
 
 		if ( builtInItems.Count > 0 )
 		{
@@ -813,6 +822,11 @@ public partial class RacingWheelPage : UserControl
 		App.Instance!.SettingsFile.QueueForSerialization = true;
 
 		UpdateFFBGraphOptions();
+	}
+
+	private void NextGraph_MairaMappableButton_Click( object sender, RoutedEventArgs e )
+	{
+		MarvinsAIRARefactored.DataContext.DataContext.Instance.Settings.SelectNextFFBGraph();
 	}
 
 	private void NewGraph_MairaButton_Click( object sender, RoutedEventArgs e )
@@ -1260,7 +1274,8 @@ public partial class RacingWheelPage : UserControl
 			// reset stays available after a failed initialization or a lost device - it retries right away
 			Reset_MairaMappableButton.Disabled = disabled && ( settings.RacingWheelSteeringDeviceGuid == Guid.Empty );
 
-			Set_MairaMappableButton.Disabled = disabled;
+			UpdateSetButton();
+
 			Clear_MairaMappableButton.Disabled = disabled;
 
 			// update steering device error message

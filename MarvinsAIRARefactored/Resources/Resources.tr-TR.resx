@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Direksiyon merkeze yakınken yol ve lastik detayını azaltarak düzlüklerin daha sakin hissettirmesini sağlar ve virajlara döndükçe tam güce geri getirir. Minimum açıda kazanç, düz giderken ne kadar detay kalacağını belirler.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Grafik geçişine dahil et</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Sonraki grafik</value>
+  </data>
 </root>

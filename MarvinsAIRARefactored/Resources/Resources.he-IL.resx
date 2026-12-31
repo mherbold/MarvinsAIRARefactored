@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>מנמיך את פרטי הכביש והצמיגים כשההגה קרוב למרכז, כך שהישורות מרגישות רגועות יותר, ומחזיר אותם לעוצמה מלאה כשאתה מסובב לתוך פנייה. ״הגבר בזווית מינימלית״ קובע כמה פרטים נשארים בנסיעה ישרה.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>כלול במעבר בין גרפים</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>הגרף הבא</value>
+  </data>
 </root>

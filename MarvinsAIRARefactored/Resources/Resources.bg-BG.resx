@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Намалява детайлите от пътя и гумите, докато воланът е близо до центъра, така че правите се усещат по-спокойни, и ги връща до пълна сила, когато завиете в завоя. „Усилване при мин. ъгъл“ задава колко детайли остават при движение направо.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Включване в превключването на графики</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Следваща графика</value>
+  </data>
 </root>

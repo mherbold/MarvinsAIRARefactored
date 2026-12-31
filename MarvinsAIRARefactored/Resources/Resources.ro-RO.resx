@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Reduce detaliile de drum și pneuri cât timp volanul este aproape de centru, astfel încât liniile drepte să fie mai calme, și le readuce la intensitate maximă pe măsură ce virezi în curbă. Amplificare la unghi minim stabilește cât detaliu rămâne când mergi drept.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Include în comutarea graficelor</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Graficul următor</value>
+  </data>
 </root>

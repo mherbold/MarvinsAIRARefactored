@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Sänker väg- och däckdetaljer medan ratten är nära mitten, så att raksträckor känns lugnare, och återställer full styrka när du styr in i en kurva. Gain vid min. vinkel anger hur mycket detalj som finns kvar vid körning rakt fram.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Ta med i växling mellan grafer</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Nästa graf</value>
+  </data>
 </root>

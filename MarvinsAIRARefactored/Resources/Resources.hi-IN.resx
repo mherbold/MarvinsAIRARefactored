@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>जब व्हील केंद्र के पास होता है तब सड़क और टायर डिटेल को कम कर देता है, ताकि स्ट्रेट्स ज़्यादा शांत महसूस हों, और मोड़ में स्टीयर करते ही इसे पूरी ताकत पर वापस ले आता है। 'न्यूनतम कोण पर गेन' तय करता है कि सीधे चलाते समय कितना डिटेल बचा रहे।</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>ग्राफ़ बदलने के क्रम में शामिल करें</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>अगला ग्राफ़</value>
+  </data>
 </root>

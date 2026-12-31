@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Նվազեցնում է ճանապարհի և անվադողի մանրամասները, երբ ղեկը կենտրոնին մոտ է, որպեսզի ուղիղ հատվածներն ավելի հանգիստ զգացվեն, և վերադարձնում է դրանք լրիվ ուժի, երբ ղեկը թեքում եք դեպի շրջադարձ։ «Ուժեղացում նվազագույն անկյան դեպքում» կարգավորումը սահմանում է, թե որքան մանրամասն է մնում ուղիղ վարելիս։</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Ներառել գրաֆների փոխարկման մեջ</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Հաջորդ գրաֆը</value>
+  </data>
 </root>

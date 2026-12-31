@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Zet het weg- en banddetail lager terwijl het stuur rond het midden staat, zodat rechte stukken rustiger aanvoelen, en brengt het terug op volle sterkte als je een bocht in stuurt. Gain bij min. hoek bepaalt hoeveel detail overblijft bij rechtuit rijden.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Opnemen in grafiekwisseling</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Volgende grafiek</value>
+  </data>
 </root>

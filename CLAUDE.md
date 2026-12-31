@@ -88,7 +88,7 @@ The post-build step copies several asset folders (sounds, recordings, calibratio
 
 | Package | Purpose |
 |---|---|
-| `IRSDKSharper` (1.3.0) | iRacing SDK wrapper — provides telemetry and session info |
+| `IRSDKSharper` (1.3.1) | iRacing SDK wrapper — provides telemetry and session info |
 | `SharpDX.DirectInput` (4.2.0) | DirectInput for racing wheel / joystick input and FFB |
 | `Accord` / `Accord.Neuro` / `Accord.Statistics` (3.8.0) | Machine-learning / signal-processing utilities |
 | `CsvHelper` (33.1.0) | CSV reading/writing (calibration data, recordings) |

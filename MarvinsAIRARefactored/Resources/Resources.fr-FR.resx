@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Atténue les détails route et pneus lorsque le volant est proche du centre, pour des lignes droites plus calmes, puis les ramène à pleine intensité lorsque vous braquez dans un virage. « Gain à l'angle minimal » définit la part de détails conservée en ligne droite.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Inclure dans la rotation des graphiques</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Graphique suivant</value>
+  </data>
 </root>

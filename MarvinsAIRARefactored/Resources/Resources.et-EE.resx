@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Vähendab tee ja rehvide detaile, kui rool on keskasendi lähedal, nii et sirged tunduvad rahulikumad, ning taastab täistugevuse, kui kurvi sisse pöörad. „Võimendus min. nurga juures“ määrab, kui palju detaile jääb otse sõites alles.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Kaasa graafikute vahetamisse</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Järgmine graafik</value>
+  </data>
 </root>

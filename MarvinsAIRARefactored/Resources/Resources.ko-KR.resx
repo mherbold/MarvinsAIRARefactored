@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>휠이 중앙 근처에 있을 때 노면 및 타이어 디테일을 줄여 직선 구간을 더 차분하게 만들고, 코너로 조향할수록 원래 강도로 되돌립니다. 최소 각도 게인은 직진 시 남는 디테일의 양을 설정합니다.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>그래프 순환 전환에 포함</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>다음 그래프</value>
+  </data>
 </root>

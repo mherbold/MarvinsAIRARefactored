@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Reduz o detalhe de pista e pneus enquanto o volante está perto do centro, deixando as retas mais calmas, e o devolve à intensidade total conforme você esterça para a curva. Ganho no ângulo mínimo define quanto detalhe resta ao andar em linha reta.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Incluir na alternância de gráficos</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Próximo gráfico</value>
+  </data>
 </root>

@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Riduce il dettaglio strada e gomme quando il volante è vicino al centro, così i rettilinei risultano più calmi, e lo riporta a piena intensità quando sterzi in curva. «Guadagno all'angolo minimo» imposta quanto dettaglio resta quando si va dritto.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Includi nella rotazione dei grafici</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Grafico successivo</value>
+  </data>
 </root>

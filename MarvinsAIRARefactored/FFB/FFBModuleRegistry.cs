@@ -421,7 +421,7 @@ public static class FFBModuleRegistry
 			// normalized space — keeping them here decouples the rest of the graph from the max force setting) ----
 			Descriptor( OutputType, 1, () => new OutputModule(), isOutput: true, settings:
 			[
-				Knob( "Curve", -1f, 1f, 0f, 0.05f, F.WithOff( F.Percent() ), showCurve: true ),
+				Knob( "Curve", -1f, 1f, 0f, 0.01f, F.WithOff( F.Percent() ), showCurve: true ),
 				Switch( "SoftLimiter", true, "FFBModuleSoftLimiter" ),
 				Knob( "Threshold", 0f, 1f, 0.9f, 0.01f, F.Percent() ),
 				Knob( "Knee", 0f, 1f, 0.3f, 0.01f, F.Percent() ),

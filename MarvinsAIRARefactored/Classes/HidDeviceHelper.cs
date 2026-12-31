@@ -1,5 +1,6 @@
 
 using System.IO;
+using System.Text;
 
 using Microsoft.Win32.SafeHandles;
 
@@ -10,7 +11,8 @@ using Windows.Win32.Storage.FileSystem;
 
 namespace MarvinsAIRARefactored.Classes;
 
-// Minimal raw-HID access, used by the Logitech rev lights component.
+// Minimal raw-HID access, used by the Logitech rev lights component (and by the setup wizard, to read a
+// wheelbase's product name).
 //
 // Windows splits a multi-interface USB device into one HID "collection" per interface and per report
 // size, each with its own device interface path, so talking to a wheel means picking the right
@@ -105,6 +107,44 @@ public static class HidDeviceHelper
 		}
 
 		return collections;
+	}
+
+	// The product name the device itself reports over USB, or null when it cannot be read. It can be more specific
+	// than the DirectInput name - every Simagic Alpha EVO model is just "SIMAGIC Alpha EVO Wheelbase" there.
+	public static string? GetProductName( ushort vendorId, ushort productId )
+	{
+		foreach ( var collectionInfo in Enumerate( vendorId ) )
+		{
+			if ( collectionInfo.ProductId != productId )
+			{
+				continue;
+			}
+
+			using var deviceHandle = PInvoke.CreateFile( collectionInfo.DevicePath, 0, FILE_SHARE_MODE.FILE_SHARE_READ | FILE_SHARE_MODE.FILE_SHARE_WRITE, null, FILE_CREATION_DISPOSITION.OPEN_EXISTING, 0, null );
+
+			if ( deviceHandle.IsInvalid )
+			{
+				continue;
+			}
+
+			// USB string descriptors are at most 126 characters, plus the terminator
+
+			var buffer = new byte[ 127 * sizeof( char ) ];
+
+			if ( !PInvoke.HidD_GetProductString( deviceHandle, buffer ) )
+			{
+				continue;
+			}
+
+			var productName = Encoding.Unicode.GetString( buffer ).Split( '\0' )[ 0 ].Trim();
+
+			if ( productName != string.Empty )
+			{
+				return productName;
+			}
+		}
+
+		return null;
 	}
 
 	// SetupDiGetDeviceInterfaceDetail returns a variable-length structure, so it is called twice: once to

@@ -55,6 +55,8 @@ These came from Marvin reviewing drafts. Treat them as settled unless the code h
 - **Torque in bridged games:** the game bridge passes the sim's steering torque through unscaled. LMU Hypercars peak around 130+ Nm, so a Max force like 160 Nm with a low Strength (e.g. 8% on a 12 Nm base) is a sensible choice that leaves headroom. Don't call it odd.
 - **The Max force table in the docs is a rough estimate.** For what iRacing actually puts out in a given car, point people to the live **Current force** readout below **Max force** on the Racing wheel page.
 - **Calibration and bridged games:** from the release after 2.1.7776, calibration files are disabled for game-bridge games, because there's no way to record them outside iRacing. Understeer, oversteer and the skid/slip indicator are therefore inactive in bridged games, while seat-of-pants still works. Don't judge seat-of-pants thresholds in bridged games against iRacing's scale; how other sims' Vy/Vx values scale is unknown.
+- **G Tensioner hardware:** don't recommend building the current design or hunting for its printed parts; its motors have been breaking under repeated use. A redesign is planned, with no date.
+- **Crash protection thresholds:** the lowest sensible G force setting in iRacing is 6 g for road cars and 8 g for formula cars. Don't suggest going below that.
 - **Same-day fixes:** when a bug found during the sweep is fixed in the same session and Marvin says he's releasing that day, the reply says the fix "will be rolled out at some point today". Don't promise anything beyond that.
 
 ## Channel guide

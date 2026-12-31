@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Skruer ned for vej- og dækdetaljerne, mens rattet er nær midten, så langsiderne føles roligere, og giver dem fuld styrke igen, når du drejer ind i et sving. Gain ved min. vinkel bestemmer, hvor mange detaljer der er tilbage, når du kører ligeud.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Medtag i skift mellem grafer</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Næste graf</value>
+  </data>
 </root>

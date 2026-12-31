@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Redueix el detall de pista i pneumàtics mentre el volant és a prop del centre, perquè les rectes se sentin més tranquil·les, i el torna a la intensitat completa quan gires cap a un revolt. «Guany a l'angle mínim» defineix quant detall queda quan vas recte.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Inclou en la rotació de gràfics</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Gràfic següent</value>
+  </data>
 </root>

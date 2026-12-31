@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>ลดรายละเอียดถนนและยางลงขณะที่พวงมาลัยอยู่ใกล้ตำแหน่งกลาง ทำให้ทางตรงรู้สึกนิ่งขึ้น และคืนความแรงเต็มที่เมื่อคุณหักเลี้ยวเข้าโค้ง เกนที่มุมต่ำสุดกำหนดว่าจะเหลือรายละเอียดเท่าใดขณะขับทางตรง</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>รวมในการสลับกราฟ</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>กราฟถัดไป</value>
+  </data>
 </root>

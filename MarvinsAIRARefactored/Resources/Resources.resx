@@ -3113,4 +3113,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Turns the road and tire detail down while the wheel is near center, so straights feel calmer, and brings it back to full strength as you steer into a corner.  Gain at min angle sets how much detail is left when driving straight.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Include in graph cycler</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Next graph</value>
+  </data>
 </root>

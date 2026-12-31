@@ -3109,4 +3109,10 @@
   <data name="FFBNodeDescriptionHybridmultiadjustmenttoolkit9a1fa6f2e4e94557b72df62c9aeac1d4" xml:space="preserve">
     <value>Приглушает детали дороги и шин, пока руль около центра, чтобы на прямых было спокойнее, и возвращает полную силу по мере входа в поворот. Усиление при мин. угле задаёт, сколько деталей остаётся при езде прямо.</value>
   </data>
+  <data name="IncludeInGraphCycler" xml:space="preserve">
+    <value>Включить в переключение графиков</value>
+  </data>
+  <data name="NextGraph" xml:space="preserve">
+    <value>Следующий график</value>
+  </data>
 </root>
