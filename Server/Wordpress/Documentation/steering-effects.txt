@@ -122,7 +122,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p>This is the master switch for the whole effect. With it off the signal stays at zero, so the matching FFB graph modules, pedal vibration, sound and Grip-O-Meter needle all go quiet too, no matter how they are set up. The one exception is the G Tensioner, which reads the seat-of-pants signal ahead of this switch.</p>
+<p>This is the master switch for the whole effect. With it off the signal stays at zero, so the matching FFB graph modules, pedal vibration and sound all go quiet too, no matter how they are set up. The Grip-O-Meter's seat-of-pants ball also stays centered while the seat-of-pants effect is off. Two things ignore this switch: the Grip-O-Meter's skid/slip indicator, which keeps moving even with understeer and oversteer switched off, and the G Tensioner, which reads the seat-of-pants signal ahead of this switch.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
